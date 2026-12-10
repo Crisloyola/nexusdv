@@ -45,7 +45,7 @@ export const RESPUESTAS: Record<Tema, { tema: string; msg: string; chips: string
 // El orden importa: gana la primera coincidencia.
 const CLAVES: [Tema, RegExp][] = [
   ["human", /(persona|humano|asesor|hablar con|llamar|llamada)/],
-  ["promo", /(promo|navid|oferta|descuento|\b350\b)/],
+  ["promo", /(promo|navid|oferta|descuento|\b300\b|\b350\b)/],
   // \bia\b: que "familia" o "farmacia" no cuenten como "IA"
   ["ia", /(chat ?bot|\bbots?\b|asistente|\bia\b|inteligencia artificial|como tu\b|como nexo)/],
   ["contact", /(contacto|correo de ustedes|telefono|numero|instagram|whats ?app|wsp|donde estan|ubicacion)/],

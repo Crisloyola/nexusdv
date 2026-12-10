@@ -56,7 +56,7 @@ const PROMO_BASE = {
   fin: "2026-12-31T23:59:59-05:00",
   finTexto: "31 de diciembre",
   /** Plan de PLANES_WEB al que se aplica. */ planId: "landing",
-  precio: 350,
+  precio: 300,
   producto: "Landing Page + dominio .com",
   /** Lo que la promo suma a la lista del plan. */ extra: "Dominio .com por 1 año incluido",
   condiciones: "El hosting se cotiza aparte.",
