@@ -16,6 +16,21 @@ export const contacto = {
 /** Fundador que se muestra en la sección de confianza. Mientras el nombre esté vacío, la web habla del equipo. */
 export const fundador = { nombre: "Cristopher" };
 
+/**
+ * Sección "Quién soy". Solo se muestra lo que esté escrito aquí (nada se inventa):
+ * - foto: ruta pública, por ejemplo "/img/cristopher.jpg". Vacía = se muestra su inicial.
+ * - nacimiento / fundacion: texto libre, por ejemplo "12 de mayo de 1998". Vacío = no se muestra.
+ * - historia: párrafos propios (cómo empezó, qué le motiva). Vacío = no se muestra.
+ */
+export const sobreMi = {
+  nombre: "Cristopher Loyola",
+  rol: "Desarrollador web y fundador de NEXUSDV",
+  foto: "/img/cristopher.jpg",
+  nacimiento: "",
+  fundacion: "",
+  historia: [] as string[],
+};
+
 /** Enlace a WhatsApp con el mensaje ya escrito. Con `campana` agrega utm_source=web y utm_campaign (seguimiento). */
 export const waTexto = (texto: string, campana?: string) =>
   `https://wa.me/${contacto.whatsappNumero}?text=${encodeURIComponent(texto)}${campana ? `&utm_source=web&utm_campaign=${campana}` : ""}`;

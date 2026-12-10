@@ -32,15 +32,12 @@ export function Contacto() {
     <footer className="end" id="contacto">
       <div className="wrap">
         <div className="cta rv">
-          <div className="cta__rayos" aria-hidden="true">
-            <LimeGradientBlinds className="cta__blindsCanvas" />
-          </div>
-          <h2 className="cta__h">¿Listo para que tu negocio se vea profesional?</h2>
+          <p className="eyebrow eyebrow--ink">¿Tienes un proyecto?</p>
+          <h2 className="cta__h">Hablemos de tu proyecto.</h2>
           <p className="cta__p">Cuéntanos qué necesitas y te enviamos una cotización sin costo.</p>
           <div className="cta__btns">
-            <a className="btn btn--lime btn--lg" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" />Escribir por WhatsApp</a>
-            <button className="btn btn--ghost btn--lg" type="button" onClick={abrirSuscripcion}>Suscribirme por correo</button>
-            <button className="btn btn--ghost btn--lg" type="button" onClick={abrirNexo}>Hablar con Nexo</button>
+            <a className="btn btn--ink btn--lg" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" />Escribir por WhatsApp</a>
+            <button className="btn btn--ghost-ink btn--lg" type="button" onClick={abrirNexo}>Hablar con Nexo</button>
           </div>
           <WaChat />
         </div>

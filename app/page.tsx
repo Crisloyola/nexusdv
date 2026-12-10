@@ -2,13 +2,13 @@ import { IconSprite } from "@/components/Icons";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Servicios } from "@/components/Servicios";
+import { Tecnologias } from "@/components/Tecnologias";
+import { Clientes } from "@/components/Clientes";
 import { Proyectos } from "@/components/Proyectos";
-import { NexoSeccion } from "@/components/NexoSeccion";
 import { Pasos } from "@/components/Pasos";
 import { Precios } from "@/components/Precios";
 import { Testimonios } from "@/components/Testimonios";
 import { Preguntas } from "@/components/Preguntas";
-import { Confianza } from "@/components/Confianza";
 import { Contacto } from "@/components/Contacto";
 import { Suscripcion } from "@/components/Suscripcion";
 import { Asistente } from "@/components/Asistente";
@@ -43,13 +43,13 @@ export default function Home() {
       <Header aviso={promo && <PromoBarra p={promo} />} />
       <main id="inicio">
         <Hero />
+        <Clientes />
         <Servicios />
+        <Tecnologias />
         <Proyectos />
-        <Testimonios />
-        <NexoSeccion />
         <Pasos />
+        <Testimonios />
         <Precios />
-        <Confianza />
         <Preguntas />
       </main>
       <Contacto />

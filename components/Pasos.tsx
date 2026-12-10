@@ -1,21 +1,24 @@
+import type { CSSProperties } from "react";
 import { PASOS } from "@/lib/servicios";
 
-/** Proceso en 3 pasos: tres teclas grandes sobre el escenario, con el texto debajo. */
+/** Proceso en 3 pasos: tarjetas que se apilan una sobre otra mientras haces scroll (position: sticky). */
 export function Pasos() {
   return (
     <section className="sec" id="proceso" aria-labelledby="proceso-t">
       <div className="wrap">
         <div className="sec__head rv">
+          <p className="eyebrow">Cómo trabajamos</p>
           <h2 id="proceso-t" className="tit tit--c"><b>De la idea a publicado, en 3 pasos.</b> <span>Ves y apruebas el diseño antes de programar.</span></h2>
-          <p className="sec__p">Tú nos cuentas de tu negocio y nosotros nos encargamos de todo lo técnico.</p>
         </div>
-        <ol className="steps">
+        <ol className="stack">
           {PASOS.map((s, i) => (
-            <li className="step rv" key={s.t}>
-              <span className={`key${i === 0 ? " key--lime" : ""}`} aria-hidden="true"><span>{i + 1}</span></span>
-              <h3>{s.t}</h3>
-              <p>{s.p}</p>
-              <span className="step__m">{s.m}</span>
+            <li className={`stack__c stack__c--${i + 1}`} key={s.t} style={{ "--i": i } as CSSProperties}>
+              <span className="stack__n" aria-hidden="true">{i + 1}</span>
+              <div className="stack__txt">
+                <h3>{s.t}</h3>
+                <p>{s.p}</p>
+                <span className="step__m">{s.m}</span>
+              </div>
             </li>
           ))}
         </ol>

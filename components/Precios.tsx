@@ -16,16 +16,17 @@ function PlanPromo({ p }: { p: PlanWeb }) {
         {soles(PROMOCION.precio)}
       </div>
       <p className="plan__ahorro">Ahorras {soles(PROMOCION.ahorro)}</p>
+      <p className="plan__for">{p.texto}</p>
+      <a className="btn btn--lg btn--lime" href={waTexto(PROMOCION.mensaje, PROMOCION.campana)} target="_blank" rel="noopener">
+        <Icon id="wa" />Pedir la promo
+      </a>
       <p className="plan__plazo"><Icon id="chk" />Lista en {p.plazo}</p>
-      <p>{p.texto}</p>
+      <p className="plan__inc">Qué incluye</p>
       <ul className="ticks">
         <li className="plan__extra">{PROMOCION.extra}</li>
         {p.incluye.map((x) => <li key={x}>{x}</li>)}
       </ul>
       <p className="plan__promo">Válida hasta el {PROMOCION.finTexto}. {PROMOCION.condiciones}</p>
-      <a className="btn btn--lg btn--lime" href={waTexto(PROMOCION.mensaje, PROMOCION.campana)} target="_blank" rel="noopener">
-        <Icon id="wa" />Pedir la promo
-      </a>
       {CORREO_WEB && (
         <a className="plan__mas" href="#correo">¿Quieres correos con tu dominio? Agrega {CORREO_WEB.nombre.replace(" para tu web", "")} por {soles(CORREO_WEB.precio)} →</a>
       )}
@@ -40,19 +41,20 @@ export function Precios() {
     <section className="sec" id="precios" aria-labelledby="precios-t">
       <div className="wrap">
         <div className="sec__head rv">
-          <h2 id="precios-t" className="tit tit--c"><b>Precios claros desde el inicio.</b> <span>Elige el tipo de web que necesitas.</span></h2>
-          <p className="sec__p">Te enviamos la cotización exacta sin costo, según lo que necesitas.</p>
+          <p className="eyebrow">Precios</p>
+          <h2 id="precios-t" className="tit tit--c"><b>Precios claros desde el inicio.</b> <span>Elige el tipo de web que necesitas.</span></h2>
         </div>
         <div className="plans">
           {planes.map((p) => promo && p.id === PROMOCION.planId ? <PlanPromo key={p.id} p={p} /> : (
             <article key={p.id} className={`plan rv${p.destacado ? " plan--hl" : ""}`}>
               <h3>{p.nombre}</h3>
+              <p className="plan__for">{p.texto}</p>
               <div className="plan__price">{p.esDesde && <small className="plan__desde">Desde</small>}{soles(p.precio)}</div>
-              <p className="plan__plazo"><Icon id="chk" />Lista en {p.plazo}</p>
-              <p>{p.texto}</p>
-              <ul className="ticks">{p.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
               <a className={`btn btn--lg ${p.destacado ? "btn--lime" : "btn--ghost"}`} href={waTexto(p.mensaje, p.campana)}
                 target="_blank" rel="noopener">Cotizar {p.nombre.toLowerCase()}<Icon id="right" /></a>
+              <p className="plan__plazo"><Icon id="chk" />Lista en {p.plazo}</p>
+              <p className="plan__inc">Qué incluye</p>
+              <ul className="ticks">{p.incluye.map((x) => <li key={x}>{x}</li>)}</ul>
             </article>
           ))}
         </div>
@@ -68,9 +70,6 @@ export function Precios() {
           <div className="mail__head">
             <span className="mail__ico"><Icon id="mail" /></span>
             <h3>{CORREO.titulo}</h3>
-            <p>{CORREO.texto}</p>
-            <code className="mail__ej">{CORREO.ejemplo}</code>
-            <ul className="ticks mail__puntos">{CORREO.puntos.map((x) => <li key={x}>{x}</li>)}</ul>
             <small className="mail__nota">{CORREO.nota}</small>
           </div>
           <div className="mail__opts">
@@ -84,10 +83,7 @@ export function Precios() {
             ))}
           </div>
         </div>
-        <div className="renov rv">
-          <h3>Renovaciones y extras</h3>
-          <ul className="ticks">{RENOVACIONES.map((x) => <li key={x}>{x}</li>)}</ul>
-        </div>
+        <p className="renov rv"><b>Renovaciones y extras:</b> {RENOVACIONES.join(" · ")}</p>
         <p className="plans__note">{NOTA_PRECIOS}</p>
       </div>
     </section>

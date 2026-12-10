@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { contacto } from "@/lib/data";
 import { Icon, Logo } from "./Icons";
 
@@ -11,9 +11,20 @@ const NAV = [
   { href: "#preguntas", label: "Preguntas" },
 ];
 
-/** Barra flotante redondeada. En celular el menú se abre debajo. `aviso`: barra de la promo encima del menú (si hay). */
+/** Texto que "rueda": al pasar el mouse sube y entra una copia desde abajo. */
+function Rueda({ t }: { t: string }) {
+  return <span className="roll"><span>{t}</span><span aria-hidden="true">{t}</span></span>;
+}
+
+/**
+ * Barra flotante de cristal con indicador deslizante que sigue al mouse y se queda en la sección activa.
+ * En celular abre un menú de pantalla completa con revelado curvo y enlaces grandes numerados.
+ * `aviso`: barra de la promo encima del menú (si hay).
+ */
 export function Header({ aviso }: { aviso?: ReactNode }) {
   const [abierto, setAbierto] = useState(false);
+  const nav = useRef<HTMLElement>(null);
+  const pildora = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", abierto);
@@ -25,6 +36,34 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
     return () => { document.removeEventListener("keydown", esc); window.removeEventListener("resize", ancho); };
   }, [abierto]);
 
+  /* indicador deslizante: sigue al mouse y vuelve al enlace activo (aria-current, lo marca RevealInit al hacer scroll) */
+  useEffect(() => {
+    const n = nav.current, p = pildora.current;
+    if (!n || !p) return;
+    const poner = (a: HTMLElement | null) => {
+      if (!a) { p.style.opacity = "0"; return; }
+      p.style.opacity = "1";
+      p.style.width = `${a.offsetWidth}px`;
+      p.style.transform = `translateX(${a.offsetLeft}px)`;
+    };
+    const activo = () => n.querySelector<HTMLElement>('a[aria-current="true"]');
+    const sobre = (e: Event) => poner((e.target as Element).closest("a"));
+    const fuera = () => poner(activo());
+    n.addEventListener("pointerover", sobre);
+    n.addEventListener("pointerleave", fuera);
+    n.addEventListener("focusin", sobre);
+    n.addEventListener("focusout", fuera);
+    const mo = new MutationObserver(fuera);
+    mo.observe(n, { attributes: true, subtree: true, attributeFilter: ["aria-current"] });
+    window.addEventListener("resize", fuera);
+    fuera();
+    return () => {
+      n.removeEventListener("pointerover", sobre); n.removeEventListener("pointerleave", fuera);
+      n.removeEventListener("focusin", sobre); n.removeEventListener("focusout", fuera);
+      mo.disconnect(); window.removeEventListener("resize", fuera);
+    };
+  }, []);
+
   const cerrar = () => setAbierto(false);
 
   return (
@@ -32,8 +71,9 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
       {aviso}
       <div className="top__bar">
         <a className="logo" href="#inicio" aria-label="NEXUSDV, inicio" onClick={cerrar}><i><Logo /></i>NEXUSDV</a>
-        <nav aria-label="Principal">
-          {NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}
+        <nav ref={nav} aria-label="Principal">
+          <span ref={pildora} className="navpill" aria-hidden="true" />
+          {NAV.map((n) => <a key={n.href} href={n.href}><Rueda t={n.label} /></a>)}
         </nav>
         <a className="btn btn--lime top__cta" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" /><span>Cotizar gratis</span></a>
         <button className="burger" type="button" onClick={() => setAbierto((v) => !v)}
@@ -43,7 +83,13 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
       </div>
 
       <nav id="menu" className="menu" aria-label="Menú" hidden={!abierto}>
-        {NAV.map((n) => <a key={n.href} href={n.href} onClick={cerrar}>{n.label}<Icon id="right" /></a>)}
+        <ol>
+          {NAV.map((n, i) => (
+            <li key={n.href} style={{ "--k": i } as React.CSSProperties}>
+              <a href={n.href} onClick={cerrar}><small>{String(i + 1).padStart(2, "0")}</small><Rueda t={n.label} /></a>
+            </li>
+          ))}
+        </ol>
         <a className="btn btn--lime btn--lg menu__cta" href={contacto.whatsappLink} target="_blank" rel="noopener" onClick={cerrar}><Icon id="wa" />Cotizar por WhatsApp</a>
       </nav>
     </header>
