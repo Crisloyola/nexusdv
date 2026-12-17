@@ -6,8 +6,8 @@ import { Tecnologias } from "@/components/Tecnologias";
 import { Clientes } from "@/components/Clientes";
 import { Proyectos } from "@/components/Proyectos";
 import { Pasos } from "@/components/Pasos";
+import { PruebaSocial } from "@/components/PruebaSocial";
 import { Precios } from "@/components/Precios";
-import { Testimonios } from "@/components/Testimonios";
 import { Preguntas } from "@/components/Preguntas";
 import { Contacto } from "@/components/Contacto";
 import { Suscripcion } from "@/components/Suscripcion";
@@ -47,8 +47,8 @@ export default function Home() {
         <Servicios />
         <Tecnologias />
         <Proyectos />
+        <PruebaSocial />
         <Pasos />
-        <Testimonios />
         <Precios />
         <Preguntas />
       </main>

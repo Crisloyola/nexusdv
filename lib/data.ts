@@ -215,3 +215,6 @@ ${datosParaNexo()}
 PROYECTOS ENTREGADOS (solo estos): ${proyectos.map((p) => `${p.nombre} (${p.etiqueta.toLowerCase()}, ${p.dominio})`).join("; ")}.
 CONTACTO: WhatsApp (botón "Hablar por WhatsApp" del chat; nunca escribas el número), correo ${contacto.correo}, Instagram ${contacto.instagram}.
 `.trim();
+
+/** Trayectoria confirmada por el dueño (dic. 2026). Se muestra en la sección de testimonios. */
+export const trayectoria = { anios: 3, proyectos: 20 };
