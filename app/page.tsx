@@ -7,6 +7,8 @@ import { Clientes } from "@/components/Clientes";
 import { Proyectos } from "@/components/Proyectos";
 import { Pasos } from "@/components/Pasos";
 import { PruebaSocial } from "@/components/PruebaSocial";
+import { CtaBanda } from "@/components/CtaBanda";
+import { WhatsAppFlotante } from "@/components/WhatsAppFlotante";
 import { Precios } from "@/components/Precios";
 import { Preguntas } from "@/components/Preguntas";
 import { Contacto } from "@/components/Contacto";
@@ -48,6 +50,7 @@ export default function Home() {
         <Tecnologias />
         <Proyectos />
         <PruebaSocial />
+        <CtaBanda />
         <Pasos />
         <Precios />
         <Preguntas />
@@ -55,6 +58,7 @@ export default function Home() {
       <Contacto />
       <Suscripcion />
       {promo && <PromoMovil p={promo} />}
+      <WhatsAppFlotante />
       <Asistente />
       <RevealInit />
     </>

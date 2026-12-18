@@ -1312,3 +1312,43 @@ body::after {
 }
 @media (max-width: 600px) { .bp > * { grid-column: 1 / -1 !important; } .bp__n { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .bp__t { transition: none; } }
+
+/* ═══ Conversión: prueba en portada, banda de llamado, sello de plan, garantías y WhatsApp flotante ═══ */
+.hero__proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 22px; font-size: 14.5px; color: var(--tx-2); }
+.hero__proof b { color: var(--tx); font-weight: 600; }
+.hero__logos { display: inline-flex; }
+.hero__logos img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg); background: var(--s2); margin-left: -9px; }
+.hero__logos img:first-child { margin-left: 0; }
+
+.banda { padding-top: clamp(80px, 9vw, 130px); }
+.banda__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; padding: clamp(28px, 4vw, 48px); border-radius: 24px; border: 1px solid rgba(200,241,53,.28); background: radial-gradient(70% 120% at 100% 0%, rgba(200,241,53,.14), transparent 60%), var(--card); }
+.banda__txt { display: grid; gap: 10px; max-width: 560px; }
+.banda h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+.banda p { font-size: 17px; color: var(--tx-2); } .banda p b { color: var(--lime); font-weight: 600; }
+.banda__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.plan { position: relative; }
+.plan__sello { position: absolute; top: -13px; left: 24px; padding: 5px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 6px 18px rgba(200,241,53,.3); }
+.garant { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 28px 0 0; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line); list-style: none; }
+.garant li { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; }
+.garant svg { width: 16px; height: 16px; padding: 3px; box-sizing: content-box; border-radius: 50%; background: var(--lime); color: var(--ink); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+.waf { position: fixed; z-index: 45; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + 66px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 10px; opacity: 0; translate: 0 12px; visibility: hidden; pointer-events: none; transition: opacity .3s, translate .4s var(--ease), visibility .3s; }
+.waf--on { opacity: 1; translate: 0 0; visibility: visible; pointer-events: auto; }
+.waf__btn { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 10px 26px rgba(37,211,102,.35); transition: scale .25s var(--ease); }
+.waf__btn::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25D366; animation: wafOnda 2.4s ease-out 3; }
+.waf__btn:hover { scale: 1.07; }
+.waf__btn .ico-wa { width: 26px; height: 26px; }
+@keyframes wafOnda { from { opacity: .7; scale: 1; } to { opacity: 0; scale: 1.5; } }
+.waf__globo { max-width: 220px; padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: var(--paper); color: #111215; font-size: 13.5px; font-weight: 600; line-height: 1.35; box-shadow: 0 10px 26px rgba(0,0,0,.35); opacity: 0; translate: 8px 0; transition: opacity .3s, translate .4s var(--ease); pointer-events: none; }
+.waf__globo--on { opacity: 1; translate: 0 0; }
+.bot-open .waf { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .waf { bottom: calc(16px + 62px + env(safe-area-inset-bottom, 0px)); }
+  .waf__btn { width: 52px; height: 52px; }
+  .banda__btns, .banda__btns .btn { width: 100%; justify-content: center; }
+  .garant { justify-content: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) { .waf__btn::after { animation: none; } .waf, .waf__globo { transition: none; } }
+.plan__sello { position: static; display: inline-block; justify-self: start; align-self: flex-start; width: max-content; margin-bottom: 2px; box-shadow: none; }
+.banda p b { white-space: nowrap; }

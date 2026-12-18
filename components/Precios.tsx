@@ -47,6 +47,7 @@ export function Precios() {
         <div className="plans">
           {planes.map((p) => promo && p.id === PROMOCION.planId ? <PlanPromo key={p.id} p={p} /> : (
             <article key={p.id} className={`plan rv${p.destacado ? " plan--hl" : ""}`}>
+              {p.destacado && <span className="plan__sello">Recomendado</span>}
               <h3>{p.nombre}</h3>
               <p className="plan__for">{p.texto}</p>
               <div className="plan__price">{p.esDesde && <small className="plan__desde">Desde</small>}{soles(p.precio)}</div>
@@ -58,6 +59,11 @@ export function Precios() {
             </article>
           ))}
         </div>
+        <ul className="garant rv" aria-label="Lo que siempre incluye trabajar con nosotros">
+          <li><Icon id="chk" />Cotización sin costo</li>
+          <li><Icon id="chk" />Apruebas el diseño antes de programar</li>
+          <li><Icon id="chk" />30 días de soporte sin costo después de publicar</li>
+        </ul>
         <div className="plan-extra rv">
           <div>
             <h3>{A_MEDIDA.nombre}</h3>

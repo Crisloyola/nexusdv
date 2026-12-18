@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
-import { planes, proyectos, waTexto } from "@/lib/data";
+import { planes, proyectos, testimonios, trayectoria, waTexto } from "@/lib/data";
 import { PROMOCION, promoActiva, soles } from "@/lib/servicios";
 import { Icon } from "./Icons";
 import { LimeGradientBlinds } from "./FinalCtaBanner";
@@ -51,6 +51,12 @@ export function Hero() {
             </a>
           )}
           <a className="btn btn--ghost btn--lg" href="#proyectos">Ver proyectos<Icon id="right" /></a>
+        </div>
+        <div className="hero__proof">
+          <span className="hero__logos" aria-hidden="true">
+            {testimonios.filter((t) => t.logo).map((t) => <Image key={t.negocio} src={t.logo!} width={36} height={36} alt="" />)}
+          </span>
+          <span><b>+{trayectoria.proyectos} proyectos</b> · {trayectoria.anios} años de experiencia · Cotización sin costo</span>
         </div>
         <div className="hero__vista" aria-hidden="true">
           <span className="hero__win">
