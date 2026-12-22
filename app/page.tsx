@@ -15,6 +15,8 @@ import { Contacto } from "@/components/Contacto";
 import { Suscripcion } from "@/components/Suscripcion";
 import { Asistente } from "@/components/Asistente";
 import { RevealInit } from "@/components/RevealInit";
+import { Medicion } from "@/components/Medicion";
+import { Nosotros } from "@/components/Nosotros";
 import { PromoBarra, PromoMovil, type PromoVista } from "@/components/Promo";
 import { datosEstructurados } from "@/lib/seo";
 import { waTexto } from "@/lib/data";
@@ -42,17 +44,19 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <a className="saltar" href="#contenido">Saltar al contenido</a>
       <IconSprite />
       <Header aviso={promo && <PromoBarra p={promo} />} />
-      <main id="inicio">
+      <main id="contenido">
         <Hero />
         <Clientes />
         <Servicios />
-        <Tecnologias />
         <Proyectos />
         <PruebaSocial />
         <CtaBanda />
+        <Nosotros />
         <Pasos />
+        <Tecnologias />
         <Precios />
         <Preguntas />
       </main>
@@ -62,6 +66,7 @@ export default function Home() {
       <WhatsAppFlotante />
       <Asistente />
       <RevealInit />
+      <Medicion />
     </>
   );
 }

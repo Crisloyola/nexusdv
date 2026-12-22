@@ -33,7 +33,7 @@ function correoBienvenida(email: string) {
               </td></tr>
               <tr><td bgcolor="#FFFFFF" style="padding:0 32px 24px;background-color:#FFFFFF">
                 <a href="${SITIO_URL}" style="display:block;text-decoration:none">
-                  <img src="${SITIO_URL}/share.jpg" alt="Vista previa de la web de NEXUSDV" width="536" height="335" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:12px" />
+                  <img src="${SITIO_URL}/og.png" alt="Vista previa de la web de NEXUSDV" width="536" height="281" style="display:block;width:100%;max-width:536px;height:auto;border:0;border-radius:12px" />
                 </a>
               </td></tr>
               <tr><td bgcolor="#FFFFFF" style="padding:0 32px 36px;background-color:#FFFFFF">

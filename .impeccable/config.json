@@ -1,3 +1,24 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "proxima-nova",
+        "createdAt": "2026-12-22T00:31:40.506Z",
+        "reason": "Claude: 'proxima-nova' is the CSS family name of Proxima Nova, the typeface declared in DESIGN.md"
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "app/api/suscripcion/route.ts"
+        ],
+        "createdAt": "2026-12-22T00:41:28.010Z",
+        "reason": "Claude: HTML email body needs an email-safe system font stack; web fonts are unreliable in mail clients"
+      }
+    ]
+  }
 }

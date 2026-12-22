@@ -67,3 +67,13 @@ Confirmed differentiators (use only these as arguments):
 3. **Readable by any business owner.** If a non-technical owner on a phone can't understand it in one pass, rewrite it.
 4. **One source of truth.** Prices, services and promises come from `lib/servicios.ts` so the site and Nexo never disagree.
 5. **Custom, visibly.** The site itself must demonstrate the "no templates" promise.
+
+## Decisions 2026-12-21 (owner)
+
+- Accent color stays **lime #C8F135** (emerald was tried on 2026-12-21 and reverted by the owner the same day). Share image is `app/og.png` (lime); `public/share.jpg` is no longer used.
+- The Nosotros section shows no photo (owner decision 2026-12-21); `sobreMi.foto` is kept in data but not rendered.
+- **API e integraciones** is a real, offered service (a medida, quoted). It is the 5th entry in `SERVICIOS`.
+- NEXUSDV's own payment terms are **not published**: no FAQ about payment; Nexo says the team explains them with the quote.
+- The four testimonials (LML Agency, Creatrix, Franyer Cargo, Mara Capital) are real and authorized as written, even though two read alike.
+- Hero headline: "Desarrollamos tecnología que impulsa tu negocio." with "Desarrollo web en Lima · Perú" above it for local SEO.
+- The WhatsApp number stays off the visible page (links only), as before.

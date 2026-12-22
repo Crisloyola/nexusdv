@@ -1,14 +1,14 @@
 // SEO: dirección oficial de la web y datos estructurados que lee Google.
 import { contacto, proyectos } from "./data";
-import { PLANES_WEB, SERVICIOS, preguntas } from "./servicios";
+import { PLANES_WEB, SERVICIOS, preguntas, soles } from "./servicios";
 
 /** Dirección principal de la web (nexusdv.pe sin "www" redirige aquí). */
 export const SITIO_URL = "https://www.nexusdv.pe";
 
 export const SEO = {
-  titulo: "Desarrollo web en Lima | Páginas web y tiendas | NEXUSDV",
+  titulo: "Desarrollo web en Lima | Páginas web, apps y sistemas | NEXUSDV",
   descripcion:
-    "NEXUSDV desarrolla páginas web, tiendas virtuales, apps y sistemas a medida en Lima. Diseño profesional, conexión a WhatsApp y cotización sin costo.",
+    "Diseño de páginas web en Lima: landing pages, webs corporativas, tiendas virtuales, apps y sistemas personalizados para negocios en Perú. Conectados a WhatsApp, cotización sin costo.",
 };
 
 /**
@@ -21,17 +21,17 @@ export function datosEstructurados() {
     "@id": `${SITIO_URL}/#negocio`,
     name: "NEXUSDV",
     url: SITIO_URL,
-    image: `${SITIO_URL}/share.jpg`,
+    image: `${SITIO_URL}/og.png`,
     logo: `${SITIO_URL}/favicon.svg`,
     description: SEO.descripcion,
     email: contacto.correo,
-    priceRange: "S/ 540 - S/ 1990",
+    priceRange: `${soles(Math.min(...PLANES_WEB.map((p) => p.precio)))} - ${soles(Math.max(...PLANES_WEB.map((p) => p.precio)))}`,
     address: { "@type": "PostalAddress", addressLocality: "Lima", addressRegion: "Lima", addressCountry: "PE" },
     areaServed: [{ "@type": "City", name: "Lima" }, { "@type": "Country", name: "Perú" }],
     currenciesAccepted: "PEN",
     sameAs: [contacto.instagramLink],
     knowsLanguage: "es",
-    knowsAbout: ["Desarrollo web", "Páginas web", "Tiendas virtuales", "Apps móviles", "Sistemas a medida", "SEO básico"],
+    knowsAbout: ["Desarrollo web", "Diseño de páginas web", "Landing pages", "Tiendas virtuales", "Desarrollo de aplicaciones", "Sistemas personalizados", "Integraciones API", "Asistentes con inteligencia artificial"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "ventas",
@@ -52,8 +52,8 @@ export function datosEstructurados() {
             : { "@type": "PriceSpecification", price: p.precio, priceCurrency: "PEN" },
         })),
         ...SERVICIOS.filter((sv) => sv.id !== "web").map((sv) => ({
-        "@type": "Offer",
-        itemOffered: { "@type": "Service", name: sv.titulo, description: sv.texto },
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: sv.titulo, description: sv.texto, serviceType: sv.tipos.join(", "), areaServed: "PE", provider: { "@id": `${SITIO_URL}/#negocio` } },
         })),
       ],
     },

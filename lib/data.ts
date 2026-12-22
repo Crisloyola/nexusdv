@@ -65,8 +65,15 @@ export const testimonios: Testimonio[] = [
   },
 ];
 
+/** Categorías del filtro del portafolio. */
+export const CATEGORIAS = { web: "Páginas web", sistema: "Sistemas" } as const;
+export type Categoria = keyof typeof CATEGORIAS;
+
 export type Proyecto = {
   nombre: string;
+  categoria: Categoria;
+  /** Tecnologías usadas. Opcional: se muestra solo si está escrito (no se inventa). */
+  tecnologias?: string[];
   etiqueta: string;
   descripcion: string;
   datos: { t: string; v: string }[];
@@ -83,6 +90,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "LML Agency",
     etiqueta: "Productora audiovisual · Página web",
+    categoria: "web",
     descripcion:
       "Productora audiovisual en Lima. Diseñamos su web para mostrar sus trabajos y recibir pedidos de cotización directo en su WhatsApp.",
     datos: [
@@ -104,6 +112,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "LML Agency · Alquiler",
     etiqueta: "Alquiler de equipos · Página web",
+    categoria: "web",
     descripcion:
       "Página de alquiler de equipos de audio y video en Lima. Muestra packs listos para usar y lleva cada consulta de disponibilidad directo a WhatsApp.",
     datos: [
@@ -125,6 +134,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "Creatrix",
     etiqueta: "Sistema a medida · Fidelización de clientes",
+    categoria: "sistema",
     descripcion:
       "Sistema de fidelización para negocios locales. Sus clientes acumulan puntos y cashback en cada compra, reciben promociones y usan su tarjeta de fidelidad en QR.",
     datos: [
@@ -146,6 +156,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "Creatrix · Control de ventas",
     etiqueta: "Sistema a medida · Control de ventas",
+    categoria: "sistema",
     descripcion:
       "Sistema de control de ventas para Creatrix Diseño & Publicidad. Su equipo entra con su cuenta y lleva el registro de sus ventas en un solo lugar.",
     datos: [
@@ -167,6 +178,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "Franyer Cargo",
     etiqueta: "Agencia de carga y aduanas · Página web",
+    categoria: "web",
     descripcion:
       "Agencia de carga internacional y aduanas en el Callao. Diseñamos su web con sus servicios, rutas y tiempos de tránsito, y un cotizador que envía cada pedido directo a su WhatsApp.",
     datos: [
@@ -188,6 +200,7 @@ export const proyectos: Proyecto[] = [
   {
     nombre: "Mara Capital",
     etiqueta: "Préstamos en línea · Página web",
+    categoria: "web",
     descripcion:
       "Financiera de préstamos rápidos. Diseñamos su web con un simulador de monto y forma de pago, sus requisitos y atención directa por WhatsApp.",
     datos: [

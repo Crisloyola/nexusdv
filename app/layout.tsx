@@ -15,13 +15,12 @@ const BASE: Metadata = {
   title: SEO.titulo,
   description: SEO.descripcion,
   keywords: [
-    "desarrollo web Lima",
     "desarrollo web Perú",
-    "páginas web Lima",
-    "diseño web Lima",
-    "tiendas virtuales Lima",
-    "agencia de desarrollo web",
-    "páginas web para negocios",
+    "diseño de páginas web en Lima",
+    "landing pages para empresas",
+    "tiendas virtuales",
+    "desarrollo de aplicaciones",
+    "sistemas personalizados para negocios",
   ],
   applicationName: "NEXUSDV",
   authors: [{ name: "NEXUSDV", url: SITIO_URL }],
@@ -37,14 +36,14 @@ const BASE: Metadata = {
     siteName: "NEXUSDV",
     title: SEO.titulo,
     description: SEO.descripcion,
-    images: [{ url: "/share.jpg", alt: "NEXUSDV: páginas web, apps y sistemas para negocios en Perú" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "NEXUSDV: desarrollamos tecnología que impulsa tu negocio. Páginas web, apps y sistemas en Lima, Perú" }],
   },
-  twitter: { card: "summary_large_image", title: SEO.titulo, description: SEO.descripcion, images: ["/share.jpg"] },
+  twitter: { card: "summary_large_image", title: SEO.titulo, description: SEO.descripcion, images: ["/og.png"] },
   // Verificación de Google Search Console: pega aquí tu código cuando lo tengas (ver instrucciones).
   ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION } } : {}),
 };
 
-/** Mientras hay promo, el link compartido muestra la imagen de la promo (app/og-promo.png); si no, public/share.jpg. */
+/** Mientras hay promo, el link compartido muestra la imagen de la promo (app/og-promo.png); si no, app/og.png. */
 export function generateMetadata(): Metadata {
   if (!promoActiva()) return BASE;
   const alt = `${PROMOCION.nombre}: ${PROMOCION.producto} a ${soles(PROMOCION.precio)} · NEXUSDV`;

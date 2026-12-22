@@ -175,15 +175,15 @@ components:
 
 # Design System: NEXUSDV
 
-Last updated December 2026, after the CRO pass (case studies, plan comparison, contact form, cleanup of unused sections).
+Last updated 2026-12-21: CSS-only hero (WebGL removed), service cards (5 services incl. API e integraciones), portfolio filters with reto/solución, Nosotros section, 4-step process, plan sheets, extended quote form, full footer and /terminos.
 
 ## Overview
 
 **Creative North Star: "The Launch Stage", editorial edition.**
 
-One near-black stage with a fine grain texture and a soft vignette, large left-aligned section heads, real project screenshots and one acid-lime accent. Each section answers one buyer question in order: what do you do, can I trust you, how much, how does it work, how do I start.
+One near-black stage with a fine grain texture and a soft vignette, large left-aligned section heads, real project screenshots and one lime accent. Each section answers one buyer question in order: what do you do, can I trust you, how much, how does it work, how do I start.
 
-Page order: Hero → Clientes (logos) → Servicios (tabs) → Tecnologías (hub) → Proyectos (case studies) → Prueba social (bento) → CTA band → Pasos (stacked cards) → Precios (+ comparison + guarantees) → Preguntas → Contacto (lime CTA, form, contact rows, footer). Floating: promo bar (desktop), promo button (mobile), WhatsApp button, Nexo chat.
+Page order: Hero → Clientes (logos) → Servicios (cards) → Proyectos (filters + case studies) → Testimonios (bento) → CTA band → Nosotros (text only, no photo) → Proceso (4 stacked cards) → Tecnologías (hub) → Precios (plans with sheets + a medida + comparison + guarantees + correo) → Preguntas → Contacto (lime CTA, quote form, contact rows, full footer). Floating: promo bar (desktop), promo button (mobile), WhatsApp button, Nexo chat.
 
 **Key characteristics**
 - Dark stage (#08090B) with graphite surfaces, white hairlines at 10% and 16%, grain overlay at 7% opacity (texture only, colors never change).

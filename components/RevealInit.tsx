@@ -87,7 +87,7 @@ export function RevealInit() {
     if (mouse && !reduce) {
       const mover = (e: PointerEvent) => {
         const t = e.target as Element | null;
-        const tarjeta = t?.closest<HTMLElement>(".case, .plan, .mail__opt, .bento__t, .acc__i.is-on");
+        const tarjeta = t?.closest<HTMLElement>(".plan, .mail__opt, .srv__c");
         if (tarjeta) {
           const r = tarjeta.getBoundingClientRect();
           tarjeta.style.setProperty("--mx", `${e.clientX - r.left}px`);

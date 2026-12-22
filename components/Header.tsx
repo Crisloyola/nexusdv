@@ -1,15 +1,19 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { contacto } from "@/lib/data";
+import { waTexto } from "@/lib/data";
 import { Icon, Logo } from "./Icons";
 
-const NAV = [
+/** Navegación principal. El pie de página usa la misma lista. */
+export const NAV = [
+  { href: "#inicio", label: "Inicio" },
   { href: "#servicios", label: "Servicios" },
   { href: "#proyectos", label: "Proyectos" },
+  { href: "#nosotros", label: "Nosotros" },
   { href: "#precios", label: "Precios" },
-  { href: "#correo", label: "Correos" },
-  { href: "#preguntas", label: "Preguntas" },
+  { href: "#contacto", label: "Contacto" },
 ];
+
+const WA_CABECERA = waTexto("Hola, NEXUS. Vengo de su web y quiero solicitar una cotización.", "cabecera");
 
 /** Texto que "rueda": al pasar el mouse sube y entra una copia desde abajo. */
 function Rueda({ t }: { t: string }) {
@@ -75,7 +79,9 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
           <span ref={pildora} className="navpill" aria-hidden="true" />
           {NAV.map((n) => <a key={n.href} href={n.href}><Rueda t={n.label} /></a>)}
         </nav>
-        <a className="btn btn--lime top__cta" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" /><span>Solicitar cotización</span></a>
+        <a className="btn btn--lime top__cta" href={WA_CABECERA} target="_blank" rel="noopener" data-ubicacion="cabecera">
+          <Icon id="wa" /><span>Solicitar cotización</span>
+        </a>
         <button className="burger" type="button" onClick={() => setAbierto((v) => !v)}
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"} aria-expanded={abierto} aria-controls="menu">
           <i /><i /><i />
@@ -90,7 +96,9 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
             </li>
           ))}
         </ol>
-        <a className="btn btn--lime btn--lg menu__cta" href={contacto.whatsappLink} target="_blank" rel="noopener" onClick={cerrar}><Icon id="wa" />Cotizar por WhatsApp</a>
+        <a className="btn btn--lime btn--lg menu__cta" href={WA_CABECERA} target="_blank" rel="noopener" onClick={cerrar} data-ubicacion="menu_movil">
+          <Icon id="wa" />Solicitar cotización
+        </a>
       </nav>
     </header>
   );
