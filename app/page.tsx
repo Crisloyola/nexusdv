@@ -20,8 +20,9 @@ import { datosEstructurados } from "@/lib/seo";
 import { waTexto } from "@/lib/data";
 import { PROMOCION, promoActiva, quedanPromo, soles } from "@/lib/servicios";
 
-// La página se vuelve a generar cada hora: así la promo aparece, cuenta los días y se apaga sola en su fecha.
-export const revalidate = 3600;
+// La página se vuelve a generar cada 5 minutos (solo si hay visitas): así la promo aparece, cuenta los días
+// y se apaga sola en su fecha con a lo más 5 minutos de diferencia.
+export const revalidate = 300;
 
 /** Datos de la promo para la barra y el botón de celular, o null si no hay promo vigente. */
 function promoVista(): PromoVista | null {

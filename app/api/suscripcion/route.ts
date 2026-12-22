@@ -1,44 +1,10 @@
-import nodemailer from "nodemailer";
 import { contacto } from "@/lib/data";
 import { SITIO_URL } from "@/lib/seo";
+import { CORREO_VALIDO, crearLimite, crearTransporte, escaparHtml, fechaLima, revisarSolicitud } from "@/lib/correo";
 
 export const runtime = "nodejs";
 
-const VENTANA_MS = 15 * 60 * 1000;
-const MAX_INTENTOS = 3;
-const intentos = new Map<string, { inicio: number; cantidad: number }>();
-
-function excedeLimite(request: Request) {
-  const ahora = Date.now();
-  for (const [ip, registro] of intentos) {
-    if (ahora - registro.inicio >= VENTANA_MS) intentos.delete(ip);
-  }
-
-  const ip = request.headers.get("x-real-ip")?.trim()
-    || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
-    || "desconocida";
-  const registro = intentos.get(ip);
-  if (registro && ahora - registro.inicio < VENTANA_MS) {
-    if (registro.cantidad >= MAX_INTENTOS) return true;
-    registro.cantidad += 1;
-    return false;
-  }
-
-  if (intentos.size >= 5000) return true;
-  intentos.set(ip, { inicio: ahora, cantidad: 1 });
-  return false;
-}
-
-function escaparHtml(valor: string) {
-  const entidades: Record<string, string> = {
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-  };
-  return valor.replace(/[&<>"']/g, (caracter) => entidades[caracter] ?? caracter);
-}
+const excedeLimite = crearLimite(3, 15 * 60 * 1000);
 
 function correoBienvenida(email: string) {
   const correoSeguro = escaparHtml(email);
@@ -98,24 +64,14 @@ function correoBienvenida(email: string) {
 function correoAviso(email: string) {
   return {
     subject: "Nueva suscripción en NEXUSDV",
-    text: `Se suscribió una persona a las novedades de NEXUSDV.\n\nCorreo: ${email}\nFecha: ${new Date().toLocaleString("es-PE", { timeZone: "America/Lima" })}`,
-    html: `<p>Se suscribió una persona a las novedades de NEXUSDV.</p><p><b>Correo:</b> <a href="mailto:${escaparHtml(email)}">${escaparHtml(email)}</a></p><p><b>Fecha:</b> ${new Date().toLocaleString("es-PE", { timeZone: "America/Lima" })}</p>`,
+    text: `Se suscribió una persona a las novedades de NEXUSDV.\n\nCorreo: ${email}\nFecha: ${fechaLima()}`,
+    html: `<p>Se suscribió una persona a las novedades de NEXUSDV.</p><p><b>Correo:</b> <a href="mailto:${escaparHtml(email)}">${escaparHtml(email)}</a></p><p><b>Fecha:</b> ${fechaLima()}</p>`,
   };
 }
 
 export async function POST(request: Request) {
-  const tipo = request.headers.get("content-type")?.toLowerCase() ?? "";
-  if (!tipo.includes("application/json")) return Response.json({ error: "Se requiere JSON" }, { status: 415 });
-
-  const largo = Number(request.headers.get("content-length") ?? 0);
-  if (largo > 4096) return Response.json({ error: "Solicitud demasiado grande" }, { status: 413 });
-
-  const origen = request.headers.get("origin");
-  if (origen) {
-    let urlOrigen: URL;
-    try { urlOrigen = new URL(origen); } catch { return Response.json({ error: "Origen no válido" }, { status: 403 }); }
-    if (urlOrigen.host !== request.headers.get("host")) return Response.json({ error: "Origen no permitido" }, { status: 403 });
-  }
+  const rechazo = revisarSolicitud(request, 4096);
+  if (rechazo) return rechazo;
 
   let cuerpo: { email?: unknown; consent?: unknown; website?: unknown };
   try { cuerpo = await request.json(); } catch { return Response.json({ error: "JSON no válido" }, { status: 400 }); }
@@ -126,27 +82,12 @@ export async function POST(request: Request) {
   if (excedeLimite(request)) return Response.json({ error: "Espera un momento antes de volver a intentarlo" }, { status: 429 });
 
   const email = typeof cuerpo.email === "string" ? cuerpo.email.trim().toLowerCase() : "";
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  if (email.length > 254 || !CORREO_VALIDO.test(email)) {
     return Response.json({ error: "Escribe un correo válido" }, { status: 400 });
   }
 
-  const host = process.env.SMTP_HOST?.trim();
-  const puerto = Number(process.env.SMTP_PORT || 465);
-  const usuario = process.env.SMTP_USER?.trim();
-  const clave = process.env.SMTP_PASSWORD;
-  if (!host || !Number.isInteger(puerto) || puerto < 1 || puerto > 65535 || !usuario || !clave) {
-    return Response.json({ error: "El correo no está configurado" }, { status: 503 });
-  }
-
-  const transporte = nodemailer.createTransport({
-    host,
-    port: puerto,
-    secure: process.env.SMTP_SECURE === undefined ? puerto === 465 : process.env.SMTP_SECURE === "true",
-    auth: { user: usuario, pass: clave },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
-  });
+  const transporte = crearTransporte();
+  if (!transporte) return Response.json({ error: "El correo no está configurado" }, { status: 503 });
 
   try {
     const aviso = correoAviso(email);

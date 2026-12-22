@@ -1,6 +1,7 @@
 import { A_MEDIDA, planes, waTexto } from "@/lib/data";
 import { CORREO, NOTA_PRECIOS, PROMOCION, RENOVACIONES, promoActiva, quedanPromo, soles, type PlanWeb } from "@/lib/servicios";
 import { Icon } from "./Icons";
+import { CompararPlanes } from "./CompararPlanes";
 
 /** Plan de correos pensado para quien ya tiene (o contrata) su web: se ofrece desde la tarjeta de la promo. */
 const CORREO_WEB = CORREO.planes.find((c) => c.id === "correo3web");
@@ -59,6 +60,7 @@ export function Precios() {
             </article>
           ))}
         </div>
+        <CompararPlanes />
         <ul className="garant rv" aria-label="Lo que siempre incluye trabajar con nosotros">
           <li><Icon id="chk" />Cotización sin costo</li>
           <li><Icon id="chk" />Apruebas el diseño antes de programar</li>

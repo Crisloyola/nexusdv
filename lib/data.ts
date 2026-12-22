@@ -208,13 +208,14 @@ export const proyectos: Proyecto[] = [
   },
 ];
 
+/** Trayectoria confirmada por el dueño (dic. 2026). La muestran el Hero, la prueba social y Nexo. */
+export const trayectoria = { anios: 3, proyectos: 20 };
+
 // Información que usa el asistente con IA (app/api/chat/route.ts).
 export const infoNegocio = `
 NEXUSDV es una empresa de desarrollo en ${contacto.ciudad}, fundada por ${fundador.nombre}.
 ${datosParaNexo()}
+TRAYECTORIA: ${trayectoria.anios} años de experiencia y más de ${trayectoria.proyectos} proyectos realizados. Los que se pueden mostrar son solo los de la lista siguiente; no inventes otros ni nombres de clientes.
 PROYECTOS ENTREGADOS (solo estos): ${proyectos.map((p) => `${p.nombre} (${p.etiqueta.toLowerCase()}, ${p.dominio})`).join("; ")}.
 CONTACTO: WhatsApp (botón "Hablar por WhatsApp" del chat; nunca escribas el número), correo ${contacto.correo}, Instagram ${contacto.instagram}.
 `.trim();
-
-/** Trayectoria confirmada por el dueño (dic. 2026). Se muestra en la sección de testimonios. */
-export const trayectoria = { anios: 3, proyectos: 20 };

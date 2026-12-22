@@ -47,7 +47,7 @@ export function Hero() {
             </a>
           ) : (
             <a className="btn btn--lime btn--lg" href={waTexto(landing.mensaje, landing.campana)} target="_blank" rel="noopener">
-              <Icon id="wa" />Cotizar mi web
+              <Icon id="wa" />Quiero mi página web
             </a>
           )}
           <a className="btn btn--ghost btn--lg" href="#proyectos">Ver proyectos<Icon id="right" /></a>

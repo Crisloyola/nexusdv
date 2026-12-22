@@ -2,11 +2,10 @@
 import { useRef, useState } from "react";
 import { contacto } from "@/lib/data";
 import { abrirNexo } from "./Asistente";
-import { abrirSuscripcion } from "./Suscripcion";
 import { Icon, Logo } from "./Icons";
 import { WaChat } from "./WaDemo";
 import { abrirCookies } from "./AvisoCookies";
-import { LimeGradientBlinds } from "./FinalCtaBanner";
+import { FormularioContacto } from "./FormularioContacto";
 
 /** Botón que copia el correo. Si el navegador no deja copiar, selecciona el texto para copiarlo a mano. */
 function Copiar({ texto }: { texto: string }) {
@@ -36,11 +35,13 @@ export function Contacto() {
           <h2 className="cta__h">Hablemos de tu proyecto.</h2>
           <p className="cta__p">Cuéntanos qué necesitas y te enviamos una cotización sin costo.</p>
           <div className="cta__btns">
-            <a className="btn btn--ink btn--lg" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" />Escribir por WhatsApp</a>
+            <a className="btn btn--ink btn--lg" href={contacto.whatsappLink} target="_blank" rel="noopener"><Icon id="wa" />Escribir por WhatsApp</a>
             <button className="btn btn--ghost-ink btn--lg" type="button" onClick={abrirNexo}>Hablar con Nexo</button>
           </div>
           <WaChat />
         </div>
+
+        <FormularioContacto />
 
         <div className="rows" role="list">
           <div className="crow" role="listitem"><span className="crow__k">WhatsApp</span><b>Contáctanos ahora</b><a href={contacto.whatsappLink} target="_blank" rel="noopener">Abrir chat</a></div>

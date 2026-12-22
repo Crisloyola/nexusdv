@@ -24,6 +24,7 @@ export default function Privacidad() {
         <h2>Qué datos usamos y para qué</h2>
         <ul>
           <li><b>Cuando nos escribes por WhatsApp o correo:</b> usamos tu nombre, número o correo y lo que nos cuentas para responderte y enviarte tu cotización.</li>
+          <li><b>Formulario de contacto:</b> usamos tu nombre, correo, número (si lo escribes) y tu mensaje solo para responderte y enviarte tu cotización. El mensaje llega al correo de NEXUSDV; esta web no lo guarda en ninguna base de datos.</li>
           <li><b>Chat con Nexo:</b> lo que escribes en el chat se envía a un servicio de inteligencia artificial para generar la respuesta. Nuestra web no guarda esas conversaciones. Por favor, no escribas datos sensibles como tu DNI, tarjetas o contraseñas.</li>
           <li><b>Medición de visitas:</b> usamos Vercel Analytics, que cuenta visitas de forma agregada y sin cookies. Si aceptas las cookies, también usamos herramientas de Google (a través de Google Tag Manager) para medir cómo se usa la web.</li>
           <li><b>Cuando te suscribes por correo:</b> usamos tu email para enviarte novedades y un mensaje de bienvenida, y para avisar al equipo. Los mensajes se envían mediante el correo de NEXUSDV alojado en Hostinger; esta web no mantiene una base de suscriptores. Puedes pedir que retiremos tu correo escribiendo a <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a>.</li>
