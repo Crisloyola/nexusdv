@@ -20,7 +20,7 @@ const PLANES_BASE: PlanWeb[] = [
     id: "landing", nombre: "Landing Page", precio: 540, plazo: "5 a 7 días hábiles", campana: "landing_page",
     mensaje: "Hola NEXUSDV, estoy interesado en contratar una Landing Page de {precio}. Quisiera conocer qué incluye y cómo puedo empezar.",
     texto: "Para emprendedores y profesionales.",
-    paginas: "1 página", dominio: "No incluido, se cotiza", hosting: "Se cotiza aparte",
+    paginas: "1 página", dominio: "Opcional, se cotiza aparte", hosting: "Se cotiza aparte",
     incluye: ["Una página personalizada", "Diseño responsive", "WhatsApp y formulario"],
   },
   {
@@ -159,7 +159,7 @@ export const POLITICAS = {
   dominio: "Sí. Siempre que sea posible, el dominio se registra a tu nombre y es tuyo. NEXUSDV se encarga de toda la configuración técnica.",
   soporte: "30 días de soporte sin costo después de publicar, para errores y ajustes menores. Luego puedes tomar un plan de mantenimiento mensual, que se cotiza.",
   plazos: "Desde que apruebas el diseño: Landing Page de 5 a 7 días hábiles, Web Empresarial unas 2 semanas, Web Corporativa unas 3 semanas y Tienda Virtual de 3 a 4 semanas. Apps y sistemas según lo que necesites.",
-  hosting: "La Tienda Virtual incluye hosting el primer año; en los demás planes el hosting se cotiza aparte. La Web Empresarial, la Web Corporativa y la Tienda Virtual incluyen dominio .com por 1 año; en la Landing Page el dominio .com no está incluido y se cotiza aparte (salvo durante una promoción que lo incluya). La renovación anual se informa antes de contratar y el mantenimiento es opcional.",
+  hosting: "La Tienda Virtual incluye hosting el primer año; en los demás planes el hosting se cotiza aparte. La Web Empresarial, la Web Corporativa y la Tienda Virtual incluyen dominio .com por 1 año; en la Landing Page regular el dominio es opcional y se cotiza aparte; solo lo incluye una promoción, cuando hay una vigente. La renovación anual se informa antes de contratar y el mantenimiento es opcional.",
 };
 
 /** Lo que tienen en común todos los paquetes web (ficha de cada tarjeta de Precios). Sale de POLITICAS y SERVICIOS. */

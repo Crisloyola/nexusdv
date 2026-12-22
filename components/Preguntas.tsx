@@ -21,7 +21,7 @@ export function Preguntas() {
               <p>{f.a}</p>
               {/* Notas de la promo: solo mientras está vigente (data-promo se oculta sola al vencer; ver app/layout.tsx). */}
               {promo && i === 0 && <p className="faq__promo" data-promo=""><b>{PROMOCION.nombre}:</b> {PROMOCION.producto} por 1 año a {soles(PROMOCION.precio)} en lugar de {soles(PROMOCION.precioNormal)}, hasta el {PROMOCION.finLargo}. {PROMOCION.condiciones}</p>}
-              {promo && /dominio y hosting/.test(f.q) && <p className="faq__promo" data-promo=""><b>{PROMOCION.nombre}:</b> hasta el {PROMOCION.finLargo}, la {PROMOCION.plan.nombre} incluye dominio .com por 1 año. {PROMOCION.condiciones}</p>}
+              {promo && /dominio y hosting/.test(f.q) && <p className="faq__promo" data-promo=""><b>{PROMOCION.nombre}:</b> hasta el {PROMOCION.finLargo}, la {PROMOCION.plan.nombre} incluye dominio .com por 1 año. Fuera de la promo, en la {PROMOCION.plan.nombre} regular el dominio es opcional y se cotiza aparte. {PROMOCION.condiciones}</p>}
             </details>
           ))}
         </div>

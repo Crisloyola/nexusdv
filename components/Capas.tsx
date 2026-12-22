@@ -1,7 +1,7 @@
 import { CAPAS, type Capa, type Tecnologias } from "@/lib/data";
 
 /**
- * Tecnologías agrupadas por capa (Frontend, Backend, Bases de datos, IA y herramientas).
+ * Tecnologías agrupadas por capa (Frontend, Backend, Bases de datos, Inteligencia artificial, Herramientas de trabajo).
  * Solo muestra las capas que tienen datos: si no se conoce el backend de un proyecto, no se escribe nada.
  */
 export function Capas({ t, compacto = false }: { t: Tecnologias; compacto?: boolean }) {

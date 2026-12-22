@@ -821,6 +821,7 @@ body::after {
 .cmp td { color: var(--tx-2); }
 .cmp tr:last-child th, .cmp tr:last-child td { border-bottom: 0; }
 .cmp__hl { background: rgba(200,241,53,.05); }
+.cmp__promo { background: rgba(200,241,53,.09); } .cmp__promo th small { white-space: normal; }
 .cmp__pr { white-space: nowrap; } .cmp__pr b { color: var(--tx); font-weight: 600; } .cmp__pr s { color: var(--tx-3); margin-right: 4px; }
 
 /* ═══ Flotantes en celular: si la barra de la promo está visible, no se suma el botón de WhatsApp ═══ */
@@ -1097,15 +1098,15 @@ body::after {
 .capas ul { display: flex; flex-wrap: wrap; gap: 6px; }
 .capas li { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line-2); background: rgba(255,255,255,.03); font-size: 13.5px; color: var(--tx); }
 .capas--compacto { gap: 6px; }
-.capas--compacto div { grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 10px; }
+.capas--compacto div { grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 10px; }
 .capas--compacto dt { color: var(--tx-3); }
 .capas--compacto li { padding: 3px 9px; font-size: 12.5px; color: var(--tx-2); }
 .tec__capas { margin-top: 16px; }
-.tec__capas .capas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.tec__capas .capas { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .tec__capas .capas div { align-content: start; padding: 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
 .tec__capas .capas dt { font-size: 14px; }
 .ficha-p__nota { margin-top: 10px; font-size: 12.5px; color: var(--tx-3); }
-@media (max-width: 960px) { .tec__capas .capas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .tec__capas .capas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tec__capas .capas div:last-child { grid-column: 1 / -1; } }
 @media (max-width: 480px) { .tec__capas .capas { grid-template-columns: minmax(0, 1fr); } .capas--compacto div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 
 /* campos trampa antispam: fuera de pantalla, invisibles, sin foco y fuera del texto de la página (no los ve ni los lee nadie) */

@@ -66,7 +66,7 @@ export const testimonios: Testimonio[] = [
 ];
 
 /** Capas de tecnología, en el orden en que se muestran. */
-export const CAPAS = { frontend: "Frontend", backend: "Backend", datos: "Bases de datos", herramientas: "IA y herramientas" } as const;
+export const CAPAS = { frontend: "Frontend", backend: "Backend", datos: "Bases de datos", ia: "Inteligencia artificial", herramientas: "Herramientas de trabajo" } as const;
 export type Capa = keyof typeof CAPAS;
 export type Tecnologias = Partial<Record<Capa, string[]>>;
 
@@ -78,7 +78,8 @@ export const TECNOLOGIAS_ESTUDIO: Record<Capa, string[]> = {
   frontend: ["TypeScript", "React", "Next.js", "Flutter"],
   backend: [".NET", "Spring Boot", "Firebase"],
   datos: ["MySQL", "Supabase (PostgreSQL)", "Cloud Firestore"],
-  herramientas: ["Claude (IA de Nexo)", "Microsoft Teams", "Vercel"],
+  ia: ["Claude (asistente Nexo)"],
+  herramientas: ["Microsoft Teams", "Vercel"],
 };
 
 /** Categorías del filtro del portafolio. */
@@ -127,8 +128,8 @@ export const proyectos: Proyecto[] = [
     url: "https://lmlagencype.com",
     urlTexto: "Visitar lmlagencype.com",
     dominio: "lmlagencype.com",
-    imgDesktop: { src: "/img/lml-landing-desktop.png", w: 1899, h: 941, alt: "Página de inicio de lmlagencype.com en computadora" },
-    imgMovil: { src: "/img/lml-landing-movil.png", w: 382, h: 846, alt: "lmlagencype.com en un celular" },
+    imgDesktop: { src: "/img/lml-landing-desktop.jpg", w: 1440, h: 900, alt: "Página de inicio de lmlagencype.com en computadora" },
+    imgMovil: { src: "/img/lml-landing-movil.jpg", w: 780, h: 1688, alt: "lmlagencype.com en un celular" },
   },
   {
     nombre: "LML Agency · Alquiler",
@@ -151,8 +152,8 @@ export const proyectos: Proyecto[] = [
     url: "https://lmlagencype.com/alquiler",
     urlTexto: "Visitar lmlagencype.com/alquiler",
     dominio: "lmlagencype.com/alquiler",
-    imgDesktop: { src: "/img/lml-alquiler-desktop.png", w: 1897, h: 938, alt: "Página de alquiler de equipos de lmlagencype.com en computadora" },
-    imgMovil: { src: "/img/lml-alquiler-movil.png", w: 382, h: 842, alt: "Página de alquiler de lmlagencype.com en un celular" },
+    imgDesktop: { src: "/img/lml-alquiler-desktop.jpg", w: 1440, h: 900, alt: "Página de alquiler de equipos de lmlagencype.com en computadora" },
+    imgMovil: { src: "/img/lml-alquiler-movil.jpg", w: 780, h: 1688, alt: "Página de alquiler de lmlagencype.com en un celular" },
   },
   {
     nombre: "Creatrix",

@@ -159,7 +159,7 @@ export function Asistente() {
 
       <button ref={boton} type="button" className={`fab${hola && !abierto ? " fab--hola" : ""}`}
         onClick={() => (abierto ? cerrar() : abrir())} aria-expanded={abierto} aria-controls="bot"
-        aria-label={abierto ? "Cerrar chat con Nexo" : "Abrir chat con Nexo, el asistente de NEXUSDV"}>
+        aria-label={abierto ? "Cerrar chat con Nexo" : "Pregúntale a Nexo, el asistente de NEXUSDV"}>
         <i>{abierto
           ? <svg className="fab__x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           : <NexoCara />}</i>

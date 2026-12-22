@@ -1,7 +1,7 @@
 import { A_MEDIDA, planes, waTexto } from "@/lib/data";
 import { CORREO, FICHA_COMUN, NOTA_PRECIOS, PROMOCION, RENOVACIONES, promoActiva, quedanPromo, soles, type PlanWeb } from "@/lib/servicios";
 import { Icon } from "./Icons";
-import { CompararPlanes } from "./CompararPlanes";
+import { CompararPlanes, DOMINIO_PROMO } from "./CompararPlanes";
 
 /** Ficha del paquete: lo que el cliente necesita saber antes de contratar. Sale del plan y de FICHA_COMUN (POLITICAS). */
 function Ficha({ p }: { p: PlanWeb }) {
@@ -54,7 +54,7 @@ function PlanPromo({ p }: { p: PlanWeb }) {
       </a>
       <p className="plan__inc">Qué incluye</p>
       <Incluye p={p} extra={PROMOCION.extra} />
-      <Ficha p={{ ...p, dominio: ".com incluido 1 año (promo)" }} />
+      <Ficha p={{ ...p, dominio: DOMINIO_PROMO }} />
       <p className="plan__promo">Válida hasta el {PROMOCION.finTexto}. {PROMOCION.condiciones}</p>
       <a className="plan__mas" href="#correo">¿Quieres correos con tu dominio? Agrega {correo.nombre.replace(" para tu web", "")} por {soles(correo.precio)} →</a>
     </article>
