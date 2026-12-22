@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import { Logo } from "./Icons";
+import { TECNOLOGIAS_ESTUDIO } from "@/lib/data";
+import { Capas } from "./Capas";
 
 /**
  * Tecnologías: NEXUSDV al centro y cada tecnología conectada con una línea curva (solo CSS/SVG).
@@ -31,16 +33,13 @@ function curva(n: Nodo) {
 
 export function Tecnologias() {
   return (
-    <section className="sec tec" aria-labelledby="tec-t">
+    <section className="sec tec" id="tecnologias" aria-labelledby="tec-t">
       <div className="wrap">
         <div className="sec__head rv">
           <p className="eyebrow">Tecnologías</p>
-          <h2 id="tec-t" className="tit"><b>Tecnología moderna.</b> <span>Para que tu web dure.</span></h2>
+          <h2 id="tec-t" className="tit"><b>Tecnología moderna.</b> <span>Para que tu proyecto dure.</span></h2>
         </div>
 
-        <ul className="sr-only">
-          {NODOS.map((n) => <li key={n.n}>{n.n}</li>)}
-        </ul>
 
         <div className="tec__hub rv" aria-hidden="true" style={{ aspectRatio: `${W} / ${H}` }}>
           <i className="tec__aro tec__aro--1" /><i className="tec__aro tec__aro--2" />
@@ -55,6 +54,7 @@ export function Tecnologias() {
             </span>
           ))}
         </div>
+        <div className="tec__capas rv"><Capas t={TECNOLOGIAS_ESTUDIO} /></div>
       </div>
     </section>
   );

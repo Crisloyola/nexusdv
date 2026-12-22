@@ -5,6 +5,7 @@ import { proyectoPorSlug, proyectos, testimonios, waTexto } from "@/lib/data";
 import { SITIO_URL } from "@/lib/seo";
 import { Icon, IconSprite, Logo } from "@/components/Icons";
 import { Medicion } from "@/components/Medicion";
+import { Capas } from "@/components/Capas";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +36,7 @@ export default async function FichaProyecto({ params }: Props) {
   const siguiente = proyectos[(i + 1) % proyectos.length];
   const [categoria, tipo] = p.etiqueta.split(" · ");
   const testimonio = testimonios.find((t) => t.negocio === p.nombre);
-  const wa = waTexto(`Hola, NEXUS. Vi el proyecto ${p.nombre} en su web y quiero algo similar para mi negocio.`, `ficha_${p.slug}`);
+  const wa = waTexto(`Hola NEXUSDV, vi el proyecto ${p.nombre} en su web y quiero algo similar para mi negocio.`, `ficha_${p.slug}`);
 
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -49,7 +50,7 @@ export default async function FichaProyecto({ params }: Props) {
         genre: tipo ?? categoria,
         creator: { "@id": `${SITIO_URL}/#negocio` },
         sameAs: p.url,
-        ...(p.tecnologias ? { keywords: p.tecnologias.join(", ") } : {}),
+        ...(p.tecnologias ? { keywords: Object.values(p.tecnologias).flat().join(", ") } : {}),
       },
       {
         "@type": "BreadcrumbList",
@@ -125,10 +126,11 @@ export default async function FichaProyecto({ params }: Props) {
                 <h2 id="f-func">Funcionalidades</h2>
                 <ul className="ficha-p__func">{p.datos.map((d) => <li key={d.t}><b>{d.t}</b><span>{d.v}</span></li>)}</ul>
               </section>
-              {p.tecnologias && p.tecnologias.length > 0 && (
+              {p.tecnologias && (
                 <section aria-labelledby="f-tec">
                   <h2 id="f-tec">Tecnologías</h2>
-                  <ul className="cs__tec">{p.tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
+                  <Capas t={p.tecnologias} />
+                  <p className="ficha-p__nota">Detectadas en el código público del sitio.</p>
                 </section>
               )}
               <section aria-labelledby="f-link">

@@ -13,7 +13,7 @@ export const NAV = [
   { href: "#contacto", label: "Contacto" },
 ];
 
-const WA_CABECERA = waTexto("Hola, NEXUS. Vengo de su web y quiero solicitar una cotización.", "cabecera");
+const WA_CABECERA = waTexto("Hola NEXUSDV, vengo de su web y quiero solicitar una cotización.", "cabecera");
 
 /** Texto que "rueda": al pasar el mouse sube y entra una copia desde abajo. */
 function Rueda({ t }: { t: string }) {

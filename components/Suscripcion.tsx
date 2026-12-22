@@ -131,7 +131,7 @@ export function Suscripcion() {
         body: JSON.stringify({
           email: limpio,
           consent: true,
-          website: new FormData(formulario).get("website"),
+          nx_hp: new FormData(formulario).get("nx_hp"),
         }),
       });
       if (!respuesta.ok) {
@@ -220,8 +220,8 @@ export function Suscripcion() {
             {errorConsentimiento && <span className="lead__e" id={`${emailId}-consent-e`} role="alert">{errorConsentimiento}</span>}
 
             <div className="lead__trap" aria-hidden="true">
-              <label htmlFor={`${emailId}-website`}>Deja este campo vacío</label>
-              <input id={`${emailId}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+              <label htmlFor={`${emailId}-nxhp`}>Deja este campo vacío</label>
+              <input id={`${emailId}-nxhp`} name="nx_hp" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
             {errorEnvio && <p className="lead__e" role="alert">{errorEnvio}</p>}

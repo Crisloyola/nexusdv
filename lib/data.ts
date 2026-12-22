@@ -65,6 +65,22 @@ export const testimonios: Testimonio[] = [
   },
 ];
 
+/** Capas de tecnología, en el orden en que se muestran. */
+export const CAPAS = { frontend: "Frontend", backend: "Backend", datos: "Bases de datos", herramientas: "IA y herramientas" } as const;
+export type Capa = keyof typeof CAPAS;
+export type Tecnologias = Partial<Record<Capa, string[]>>;
+
+/**
+ * Tecnologías con las que trabaja NEXUSDV (sección "Tecnologías"). Las del diagrama original más las que usan
+ * los proyectos entregados (detectadas en su código público): Flutter, Firebase, Cloud Firestore, PostgreSQL y Vercel.
+ */
+export const TECNOLOGIAS_ESTUDIO: Record<Capa, string[]> = {
+  frontend: ["TypeScript", "React", "Next.js", "Flutter"],
+  backend: [".NET", "Spring Boot", "Firebase"],
+  datos: ["MySQL", "Supabase (PostgreSQL)", "Cloud Firestore"],
+  herramientas: ["Claude (IA de Nexo)", "Microsoft Teams", "Vercel"],
+};
+
 /** Categorías del filtro del portafolio. */
 export const CATEGORIAS = { web: "Páginas web", sistema: "Sistemas" } as const;
 export type Categoria = keyof typeof CATEGORIAS;
@@ -74,9 +90,9 @@ export type Proyecto = {
   /** Parte de la URL de su ficha: /proyectos/{slug}. */
   slug: string;
   categoria: Categoria;
-  /** Tecnologías usadas. Opcional: se muestra solo si está escrito (no se inventa).
+  /** Tecnologías por capa. Opcional: se muestra solo lo escrito (no se inventa).
    *  Las actuales se detectaron del código público de cada sitio el 2026-12-21 (cabeceras y archivos que carga). */
-  tecnologias?: string[];
+  tecnologias?: Tecnologias;
   etiqueta: string;
   descripcion: string;
   datos: { t: string; v: string }[];
@@ -95,7 +111,7 @@ export const proyectos: Proyecto[] = [
     slug: "lml-agency",
     etiqueta: "Productora audiovisual · Página web",
     categoria: "web",
-    tecnologias: ["Next.js", "Vercel"],
+    tecnologias: { frontend: ["Next.js"], herramientas: ["Vercel"] },
     descripcion:
       "Productora audiovisual en Lima. Diseñamos su web para mostrar sus trabajos y recibir pedidos de cotización directo en su WhatsApp.",
     datos: [
@@ -119,7 +135,7 @@ export const proyectos: Proyecto[] = [
     slug: "lml-agency-alquiler",
     etiqueta: "Alquiler de equipos · Página web",
     categoria: "web",
-    tecnologias: ["Next.js", "Vercel"],
+    tecnologias: { frontend: ["Next.js"], herramientas: ["Vercel"] },
     descripcion:
       "Página de alquiler de equipos de audio y video en Lima. Muestra packs listos para usar y lleva cada consulta de disponibilidad directo a WhatsApp.",
     datos: [
@@ -143,7 +159,7 @@ export const proyectos: Proyecto[] = [
     slug: "creatrix",
     etiqueta: "Sistema a medida · Fidelización de clientes",
     categoria: "sistema",
-    tecnologias: ["Flutter", "Firebase Hosting"],
+    tecnologias: { frontend: ["Flutter"], backend: ["Firebase Authentication (correo y Google)"], datos: ["Cloud Firestore"], herramientas: ["Firebase Hosting"] },
     descripcion:
       "Sistema de fidelización para negocios locales. Sus clientes acumulan puntos y cashback en cada compra, reciben promociones y usan su tarjeta de fidelidad en QR.",
     datos: [
@@ -167,7 +183,7 @@ export const proyectos: Proyecto[] = [
     slug: "creatrix-control-de-ventas",
     etiqueta: "Sistema a medida · Control de ventas",
     categoria: "sistema",
-    tecnologias: ["Next.js", "Vercel"],
+    tecnologias: { frontend: ["Next.js"], datos: ["Supabase (PostgreSQL)"], herramientas: ["Vercel"] },
     descripcion:
       "Sistema de control de ventas para Creatrix Diseño & Publicidad. Su equipo entra con su cuenta y lleva el registro de sus ventas en un solo lugar.",
     datos: [
@@ -191,7 +207,7 @@ export const proyectos: Proyecto[] = [
     slug: "franyer-cargo",
     etiqueta: "Agencia de carga y aduanas · Página web",
     categoria: "web",
-    tecnologias: ["Next.js"],
+    tecnologias: { frontend: ["Next.js"] },
     descripcion:
       "Agencia de carga internacional y aduanas en el Callao. Diseñamos su web con sus servicios, rutas y tiempos de tránsito, y un cotizador que envía cada pedido directo a su WhatsApp.",
     datos: [
@@ -215,7 +231,7 @@ export const proyectos: Proyecto[] = [
     slug: "mara-capital",
     etiqueta: "Préstamos en línea · Página web",
     categoria: "web",
-    tecnologias: ["Bootstrap", "HTML, CSS y JavaScript"],
+    tecnologias: { frontend: ["Bootstrap", "HTML, CSS y JavaScript"] },
     descripcion:
       "Financiera de préstamos rápidos. Diseñamos su web con un simulador de monto y forma de pago, sus requisitos y atención directa por WhatsApp.",
     datos: [

@@ -73,10 +73,10 @@ export async function POST(request: Request) {
   const rechazo = revisarSolicitud(request, 4096);
   if (rechazo) return rechazo;
 
-  let cuerpo: { email?: unknown; consent?: unknown; website?: unknown };
+  let cuerpo: { email?: unknown; consent?: unknown; website?: unknown; nx_hp?: unknown };
   try { cuerpo = await request.json(); } catch { return Response.json({ error: "JSON no válido" }, { status: 400 }); }
   if (!cuerpo || typeof cuerpo !== "object") return Response.json({ error: "Solicitud no válida" }, { status: 400 });
-  if (typeof cuerpo.website === "string" && cuerpo.website.trim()) return Response.json({ ok: true });
+  if ([cuerpo.website, cuerpo.nx_hp].some((v) => typeof v === "string" && v.trim())) return Response.json({ ok: true }); // trampa para robots
   if (cuerpo.consent !== true) return Response.json({ error: "Se requiere consentimiento" }, { status: 400 });
 
   if (excedeLimite(request)) return Response.json({ error: "Espera un momento antes de volver a intentarlo" }, { status: 429 });

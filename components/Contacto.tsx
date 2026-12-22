@@ -4,7 +4,6 @@ import { contacto, waTexto } from "@/lib/data";
 import { SERVICIOS } from "@/lib/servicios";
 import { abrirNexo } from "./Asistente";
 import { Icon, Logo } from "./Icons";
-import { WaChat } from "./WaDemo";
 import { abrirCookies } from "./AvisoCookies";
 import { FormularioContacto } from "./FormularioContacto";
 import { NAV } from "./Header";
@@ -27,7 +26,7 @@ function Copiar({ texto }: { texto: string }) {
   return <button ref={ref} className="copy" type="button" onClick={copiar} aria-live="polite">{estado}</button>;
 }
 
-const WA_CIERRE = waTexto("Hola, NEXUS. Vengo de su web y quiero hablar de mi proyecto.", "cierre");
+const WA_CIERRE = waTexto("Hola NEXUSDV, vengo de su web y quiero hablar de mi proyecto.", "cierre");
 
 /** Cierre de la página: llamado final, formulario de cotización, datos de contacto y pie con enlaces. */
 export function Contacto() {
@@ -42,7 +41,6 @@ export function Contacto() {
             <a className="btn btn--ink btn--lg" href={WA_CIERRE} target="_blank" rel="noopener" data-ubicacion="cierre"><Icon id="wa" />Escribir por WhatsApp</a>
             <a className="btn btn--ghost-ink btn--lg" href="#cotizar">Llenar el formulario</a>
           </div>
-          <WaChat />
         </div>
 
         <FormularioContacto />

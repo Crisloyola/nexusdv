@@ -18,7 +18,7 @@ function Palabras({ texto, desde = 0 }: { texto: string; desde?: number }) {
   );
 }
 
-const WA_HERO = waTexto("Hola, NEXUS. Vengo de su web y quiero solicitar una cotización para mi proyecto.", "hero");
+const WA_HERO = waTexto("Hola NEXUSDV, vengo de su web y quiero solicitar una cotización para mi proyecto.", "hero");
 
 /**
  * Portada: promesa, dos acciones y una vista previa real de un proyecto entregado.
@@ -57,8 +57,6 @@ export function Hero() {
             <Image src={p.imgDesktop.src} width={p.imgDesktop.w} height={p.imgDesktop.h} alt="" quality={80} priority fetchPriority="high" sizes="(max-width: 960px) 92vw, 980px" />
           </span>
           <span className="hero__ph"><Image src={p.imgMovil.src} width={p.imgMovil.w} height={p.imgMovil.h} alt="" quality={80} sizes="160px" /></span>
-          <span className="hero__chip hero__chip--a"><i />En línea · conectado a WhatsApp</span>
-          <span className="hero__chip hero__chip--b"><Icon id="chk" />Diseño aprobado</span>
         </div>
       </div>
       <ul className="hero__datos"><li>Desliza para explorar ↓</li><li>Lima, Perú</li><li>Web · Apps · Sistemas · APIs · IA</li></ul>

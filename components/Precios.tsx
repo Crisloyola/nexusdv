@@ -104,7 +104,7 @@ export function Precios() {
             <b className="plan-extra__precio">{A_MEDIDA.precio}</b>
             <small>Plazo y precio según tu proyecto</small>
             <a className="btn btn--lime btn--lg" data-plan="a_medida"
-              href={waTexto("Hola, NEXUS. Vengo de su web y quiero cotizar una app, un sistema, una integración o un asistente con IA.", "a_medida")}
+              href={waTexto("Hola NEXUSDV, vengo de su web y quiero cotizar una app, un sistema, una integración o un asistente con IA.", "a_medida")}
               target="_blank" rel="noopener">{A_MEDIDA.boton}<Icon id="right" /></a>
           </div>
         </div>

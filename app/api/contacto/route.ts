@@ -16,7 +16,8 @@ export async function POST(request: Request) {
   let cuerpo: Record<string, unknown>;
   try { cuerpo = await request.json(); } catch { return Response.json({ error: "JSON no válido" }, { status: 400 }); }
   if (!cuerpo || typeof cuerpo !== "object") return Response.json({ error: "Solicitud no válida" }, { status: 400 });
-  if (texto(cuerpo.website, 200)) return Response.json({ ok: true }); // trampa para robots
+  // trampa para robots: campo invisible "nx_hp" (antes "website"; se aceptan los dos por páginas en caché)
+  if (texto(cuerpo.nx_hp, 200) || texto(cuerpo.website, 200)) return Response.json({ ok: true });
   // Tiempo mínimo de llenado: una persona tarda más de 3 segundos; un robot no. Se responde "ok" para no darle pistas.
   if (typeof cuerpo.t === "number" && cuerpo.t >= 0 && cuerpo.t < 3000) return Response.json({ ok: true });
 

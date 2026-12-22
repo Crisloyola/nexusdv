@@ -18,28 +18,28 @@ export type PlanWeb = {
 const PLANES_BASE: PlanWeb[] = [
   {
     id: "landing", nombre: "Landing Page", precio: 540, plazo: "5 a 7 días hábiles", campana: "landing_page",
-    mensaje: "Hola, NEXUS. Estoy interesado en contratar una Landing Page de {precio}. Quisiera conocer qué incluye y cómo puedo empezar.",
+    mensaje: "Hola NEXUSDV, estoy interesado en contratar una Landing Page de {precio}. Quisiera conocer qué incluye y cómo puedo empezar.",
     texto: "Para emprendedores y profesionales.",
-    paginas: "1 página", dominio: "Opcional, se cotiza", hosting: "Se cotiza aparte",
+    paginas: "1 página", dominio: "No incluido, se cotiza", hosting: "Se cotiza aparte",
     incluye: ["Una página personalizada", "Diseño responsive", "WhatsApp y formulario"],
   },
   {
     id: "empresarial", nombre: "Web Empresarial", precio: 820, plazo: "unas 2 semanas", destacado: true, campana: "web_empresarial",
-    mensaje: "Hola, NEXUS. Necesito una Web Empresarial de {precio} para mi empresa. ¿Podrían enviarme más información?",
+    mensaje: "Hola NEXUSDV, necesito una Web Empresarial de {precio} para mi empresa. ¿Podrían enviarme más información?",
     texto: "Para empresas que quieren mostrar sus servicios y recibir clientes.",
     paginas: "Hasta 3 páginas", dominio: ".com incluido 1 año", hosting: "Se cotiza aparte",
     incluye: ["Hasta 3 páginas", "Diseño personalizado", "WhatsApp y formularios", "SEO básico", "Dominio .com por 1 año"],
   },
   {
     id: "corporativa", nombre: "Web Corporativa", precio: 1200, plazo: "unas 3 semanas", campana: "web_corporativa",
-    mensaje: "Hola, NEXUS. Me interesa la Web Corporativa de {precio}. ¿Podrían enviarme más información?",
+    mensaje: "Hola NEXUSDV, me interesa la Web Corporativa de {precio}. ¿Podrían enviarme más información?",
     texto: "Para marcas que necesitan más páginas, animaciones y portafolio.",
     paginas: "Hasta 5 páginas", dominio: ".com incluido 1 año", hosting: "Se cotiza aparte",
     incluye: ["Hasta 5 páginas", "Diseño avanzado", "Animaciones", "Portafolio y galerías", "Formularios avanzados", "SEO básico", "Dominio .com por 1 año"],
   },
   {
     id: "tienda", nombre: "Tienda Virtual", precio: 1990, esDesde: true, plazo: "3 a 4 semanas", campana: "tienda_virtual",
-    mensaje: "Hola, NEXUS. Quiero crear una tienda virtual para mi negocio (desde {precio}). Me gustaría conocer sus funcionalidades.",
+    mensaje: "Hola NEXUSDV, quiero crear una tienda virtual para mi negocio (desde {precio}). Me gustaría conocer sus funcionalidades.",
     texto: "Tu catálogo en línea para vender y recibir pedidos.",
     paginas: "Según tu catálogo", dominio: ".com incluido 1 año", hosting: "Incluido el primer año",
     incluye: ["Catálogo de productos", "Carrito de compras", "Gestión de productos", "Pedidos online", "Integración de pagos según alcance", "Dominio .com por 1 año"],
@@ -89,7 +89,9 @@ export const PROMOCION = {
   plan: planPromo,
   precioNormal: planPromo.precio,
   ahorro: planPromo.precio - PROMO_BASE.precio,
-  mensaje: `Hola, NEXUS. Me interesa la ${PROMO_BASE.nombre}: ${PROMO_BASE.producto} por 1 año por ${soles(PROMO_BASE.precio)}.`,
+  /** "31 de diciembre de 2026" (con año, para textos donde importa la fecha exacta). */
+  finLargo: `${PROMO_BASE.finTexto} de ${PROMO_BASE.fin.slice(0, 4)}`,
+  mensaje: `Hola NEXUSDV, me interesa la ${PROMO_BASE.nombre}: ${PROMO_BASE.producto} por 1 año por ${soles(PROMO_BASE.precio)}.`,
 };
 
 /** ¿La promo está vigente ahora? */
@@ -117,15 +119,15 @@ export type PlanCorreo = { id: string; nombre: string; precio: number; detalle: 
 const CORREO_BASE: PlanCorreo[] = [
   {
     id: "correo1", nombre: "1 correo + dominio .com", precio: 250, detalle: "Ideal para empezar", campana: "correo_1",
-    mensaje: "Hola, NEXUS. Me interesa el plan de 1 correo corporativo + dominio .com por {precio}. ¿Podrían darme más información?",
+    mensaje: "Hola NEXUSDV, me interesa el plan de 1 correo corporativo + dominio .com por {precio}. ¿Podrían darme más información?",
   },
   {
     id: "correo4", nombre: "4 correos + dominio .com", precio: 550, detalle: "Para tu equipo", destacado: true, campana: "correo_4",
-    mensaje: "Hola, NEXUS. Me interesa el plan de 4 correos corporativos + dominio .com por {precio}. ¿Podrían darme más información?",
+    mensaje: "Hola NEXUSDV, me interesa el plan de 4 correos corporativos + dominio .com por {precio}. ¿Podrían darme más información?",
   },
   {
     id: "correo3web", nombre: "3 correos para tu web", precio: 350, detalle: "Si ya tienes tu web con nosotros", campana: "correo_3_web",
-    mensaje: "Hola, NEXUS. Ya tengo (o voy a contratar) mi web con ustedes y quiero agregar 3 correos corporativos por {precio}.",
+    mensaje: "Hola NEXUSDV, ya tengo (o voy a contratar) mi web con ustedes y quiero agregar 3 correos corporativos por {precio}.",
   },
 ];
 const PLANES_CORREO: PlanCorreo[] = CORREO_BASE.map((c) => ({ ...c, mensaje: c.mensaje.replace("{precio}", soles(c.precio)) }));
@@ -157,7 +159,7 @@ export const POLITICAS = {
   dominio: "Sí. Siempre que sea posible, el dominio se registra a tu nombre y es tuyo. NEXUSDV se encarga de toda la configuración técnica.",
   soporte: "30 días de soporte sin costo después de publicar, para errores y ajustes menores. Luego puedes tomar un plan de mantenimiento mensual, que se cotiza.",
   plazos: "Desde que apruebas el diseño: Landing Page de 5 a 7 días hábiles, Web Empresarial unas 2 semanas, Web Corporativa unas 3 semanas y Tienda Virtual de 3 a 4 semanas. Apps y sistemas según lo que necesites.",
-  hosting: "La Tienda Virtual incluye hosting el primer año; en los demás planes el hosting se cotiza aparte. La Web Empresarial, la Web Corporativa y la Tienda Virtual incluyen dominio .com por 1 año; en la Landing Page el dominio .com es opcional. La renovación anual se informa antes de contratar y el mantenimiento es opcional.",
+  hosting: "La Tienda Virtual incluye hosting el primer año; en los demás planes el hosting se cotiza aparte. La Web Empresarial, la Web Corporativa y la Tienda Virtual incluyen dominio .com por 1 año; en la Landing Page el dominio .com no está incluido y se cotiza aparte (salvo durante una promoción que lo incluya). La renovación anual se informa antes de contratar y el mantenimiento es opcional.",
 };
 
 /** Lo que tienen en común todos los paquetes web (ficha de cada tarjeta de Precios). Sale de POLITICAS y SERVICIOS. */
@@ -179,6 +181,8 @@ export type Servicio = {
   puntos: string[];
   /** Precio tal como se muestra en la web. */
   precio: string;
+  /** Mensaje que se escribe solo en WhatsApp al tocar "Cotizar" en este servicio. */
+  mensaje: string;
   /** Lo que Nexo debe saber y puede decir de este servicio (sin inventar nada más). */
   paraNexo: string;
 };
@@ -187,6 +191,7 @@ const web = PLANES_WEB;
 export const SERVICIOS: Servicio[] = [
   {
     id: "web", titulo: "Desarrollo web",
+    mensaje: "Hola NEXUSDV, vengo de su web y quiero cotizar una página web para mi negocio.",
     texto: "Diseño propio, sin plantillas genéricas. Tu web muestra quién eres, qué vendes y lleva al cliente directo a tu chat.",
     tipos: ["Landing pages", "Webs empresariales y corporativas", "Tiendas virtuales", "Sitios web a medida"],
     puntos: ["Diseño hecho para tu marca", "Se ve perfecta en celular", "Botón directo a tu WhatsApp", "Configuración SEO básica para facilitar la indexación en Google"],
@@ -195,6 +200,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "app", titulo: "Desarrollo de aplicaciones",
+    mensaje: "Hola NEXUSDV, vengo de su web y quiero cotizar una aplicación móvil para mi negocio.",
     texto: "Tu propia app para que tus clientes compren, reserven, sigan sus pedidos o acumulen puntos desde el celular.",
     tipos: ["Apps móviles Android y iPhone", "Aplicaciones para empresas", "Soluciones multiplataforma"],
     puntos: ["Una sola app para Android y iPhone", "Publicación en Google Play y App Store", "Notificaciones a tus clientes", "Panel para administrarla"],
@@ -203,6 +209,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "sys", titulo: "Sistemas personalizados",
+    mensaje: "Hola NEXUSDV, vengo de su web y quiero cotizar un sistema personalizado para mi negocio.",
     texto: "Ordena tu negocio con un sistema hecho para ti: ventas, inventario, reservas o fidelización de clientes.",
     tipos: ["Paneles administrativos", "Sistemas de gestión", "Automatización de procesos", "Integración de plataformas"],
     puntos: ["Ventas, inventario y reservas", "Cuentas para tu equipo", "Reportes claros de tu negocio", "Funciona en celular y computadora"],
@@ -211,6 +218,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "api", titulo: "API e integraciones",
+    mensaje: "Hola NEXUSDV, vengo de su web y quiero cotizar una integración (API) entre mis sistemas o plataformas.",
     texto: "Conectamos tu web, tu sistema y las herramientas que ya usas para que la información fluya sola, sin copiar datos a mano.",
     tipos: ["Integración de servicios", "Conexión entre sistemas", "Automatización de información"],
     puntos: ["Tus sistemas hablan entre sí", "Menos tareas repetidas a mano", "Información al día en un solo lugar", "Hecho a medida de tu proceso"],
@@ -219,6 +227,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     id: "ia", titulo: "Inteligencia artificial",
+    mensaje: "Hola NEXUSDV, vengo de su web y quiero cotizar un asistente con inteligencia artificial para mi web.",
     texto: "Un asistente como Nexo dentro de tu web: atiende a tus clientes a cualquier hora y te los pasa por WhatsApp listos para comprar.",
     tipos: ["Asistentes virtuales", "Respuestas automáticas 24/7", "Integración de IA en tu web"],
     puntos: ["Responde preguntas frecuentes 24/7", "Orienta a tus clientes", "Toma reservas o pedidos", "Pasa la conversación a tu WhatsApp"],
@@ -256,7 +265,7 @@ export const A_MEDIDA = {
 
 /** Preguntas frecuentes: las muestra la web y las lee Google (datos estructurados). Respuestas solo con datos de arriba. */
 export const preguntas = [
-  { q: "¿Cuánto cuesta una página web?", a: `${listaPrecios()}. Desde la Web Empresarial incluyen dominio .com por 1 año. Te enviamos la cotización exacta sin costo.` },
+  { q: "¿Cuánto cuesta una página web?", a: `Precios regulares: ${listaPrecios()}. Desde la Web Empresarial incluyen dominio .com por 1 año. Te enviamos la cotización exacta sin costo.` },
   { q: "¿Cuánto tiempo demora el desarrollo?", a: POLITICAS.plazos },
   { q: "¿Incluyen dominio y hosting?", a: POLITICAS.hosting },
   { q: "¿La página será responsive?", a: "Sí. Todas nuestras webs se diseñan para verse y funcionar bien en celular, tablet y computadora." },

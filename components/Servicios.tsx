@@ -37,7 +37,7 @@ export function Servicios() {
                 <div className="srv__btns">
                   {s.id === "ia" && <AbrirNexo className="btn btn--ghost">Probar a Nexo</AbrirNexo>}
                   <a className="btn btn--lime" data-ubicacion={`servicio_${s.id}`}
-                    href={waTexto(`Hola, NEXUS. Vengo de su web y quiero cotizar: ${s.titulo.toLowerCase()}.`, `servicio_${s.id}`)}
+                    href={waTexto(s.mensaje, `servicio_${s.id}`)}
                     target="_blank" rel="noopener">
                     Cotizar<span className="sr-only"> {s.titulo.toLowerCase()}</span><Icon id="arr" />
                   </a>

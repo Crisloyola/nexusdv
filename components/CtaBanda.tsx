@@ -12,7 +12,7 @@ export function CtaBanda() {
   const normal = {
     texto: <>Webs desde <b>{soles(precioMinimo())}</b>. Te enviamos la cotización sin costo.</>,
     boton: (
-      <a className="btn btn--lime btn--lg" href={waTexto("Hola, NEXUS. Vi sus proyectos y quiero cotizar mi web.", "banda_cotizar")} target="_blank" rel="noopener"
+      <a className="btn btn--lime btn--lg" href={waTexto("Hola NEXUSDV, vi sus proyectos y quiero cotizar mi web.", "banda_cotizar")} target="_blank" rel="noopener"
         data-ubicacion="banda" {...(promo ? { "data-sin-promo": "" } : {})}>
         <Icon id="wa" />Cotizar por WhatsApp
       </a>

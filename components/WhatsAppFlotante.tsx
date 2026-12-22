@@ -32,7 +32,7 @@ export function WhatsAppFlotante() {
   return (
     <div className={`waf${ver ? " waf--on" : ""}`} aria-hidden={!ver}>
       <span className={`waf__globo${globo ? " waf__globo--on" : ""}`}>¿Cotizamos tu web? Respondemos por WhatsApp</span>
-      <a className="waf__btn" href={waTexto("Hola, NEXUS. Vengo de su web y quiero cotizar un proyecto.", "whatsapp_flotante")}
+      <a className="waf__btn" href={waTexto("Hola NEXUSDV, vengo de su web y quiero cotizar un proyecto.", "whatsapp_flotante")}
         target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" tabIndex={ver ? 0 : -1}>
         <Icon id="wa" />
       </a>

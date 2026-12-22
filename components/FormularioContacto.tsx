@@ -54,7 +54,7 @@ export function FormularioContacto() {
       const r = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...c, website: new FormData(form).get("website"), t: Date.now() - inicio.current }),
+        body: JSON.stringify({ ...c, nx_hp: new FormData(form).get("nx_hp"), t: Date.now() - inicio.current }),
       });
       if (!r.ok) {
         setEstado("");
@@ -134,8 +134,8 @@ export function FormularioContacto() {
             {error("mensaje")}
           </div>
           <div className="fc__trap" aria-hidden="true">
-            <label htmlFor={`${id}-website`}>Deja este campo vacío</label>
-            <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+            <label htmlFor={`${id}-nxhp`}>Deja este campo vacío</label>
+            <input id={`${id}-nxhp`} name="nx_hp" type="text" tabIndex={-1} autoComplete="off" />
           </div>
           {errEnvio && <p className="fc__e fc__f--full" role="alert">{errEnvio} <a href={contacto.whatsappLink} target="_blank" rel="noopener">Abrir WhatsApp</a></p>}
           <div className="fc__pie fc__f--full">

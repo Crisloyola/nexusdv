@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { CATEGORIAS, proyectos, type Categoria } from "@/lib/data";
 import { Icon } from "./Icons";
+import { Capas } from "./Capas";
 
 type Filtro = "todos" | Categoria;
 const FILTROS: { id: Filtro; label: string }[] = [
@@ -58,9 +59,7 @@ export function Proyectos() {
                   <ul className="cs__f" aria-label={`Lo que desarrollamos para ${p.nombre}`}>
                     {p.datos.map((d) => <li key={d.t}><b>{d.t}</b>{d.v}</li>)}
                   </ul>
-                  {p.tecnologias && p.tecnologias.length > 0 && (
-                    <ul className="cs__tec" aria-label="Tecnologías">{p.tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
-                  )}
+                  {p.tecnologias && <Capas t={p.tecnologias} compacto />}
                   <div className="cs__acc">
                     <a className="cs__a cs__a--1" href={`/proyectos/${p.slug}`}>
                       Ver ficha<span className="sr-only"> del proyecto {p.nombre}</span><Icon id="right" />
