@@ -87,7 +87,7 @@ export function datosEstructurados() {
   const portafolio = {
     "@type": "ItemList",
     name: "Proyectos entregados por NEXUSDV",
-    itemListElement: proyectos.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.nombre, url: p.url })),
+    itemListElement: proyectos.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.nombre, url: `${SITIO_URL}/proyectos/${p.slug}` })),
   };
 
   return { "@context": "https://schema.org", "@graph": [negocio, sitio, pagina, migas, faq, portafolio] };

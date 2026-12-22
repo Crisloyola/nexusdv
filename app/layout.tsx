@@ -59,9 +59,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Fuente: Proxima Nova desde Adobe Fonts */}
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
-        <link rel="stylesheet" href="https://use.typekit.net/eus5hqq.css" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
+        {/* Adobe Fonts sin bloquear: se descarga la hoja del kit (incluido su @import de licencia), se cambia solo
+            font-display:auto por swap (el kit oculta el texto hasta 3 s con "auto") y se inserta. Mientras llega se usa
+            "pn-respaldo" (globals.css), ajustada a las medidas de Proxima Nova. Si algo falla, se carga la hoja normal.
+            Si en fonts.adobe.com pones "Font display: swap" en el proyecto web, este ajuste deja de ser necesario. */}
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var u='https://use.typekit.net/eus5hqq.css';function l(){var e=document.createElement('link');e.rel='stylesheet';e.href=u;document.head.appendChild(e)}try{fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(c){var e=document.createElement('style');e.id='fuente-kit';e.textContent=c.split('font-display:auto').join('font-display:swap');document.head.appendChild(e)}).catch(l)}catch(e){l()}})()" }} />
+        <noscript><link rel="stylesheet" href="https://use.typekit.net/eus5hqq.css" /></noscript>
         {/* Marca que hay JavaScript para activar las animaciones de entrada sin parpadeo */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Promo: si la fecha actual está fuera de PROMOCION (inicio–fin), oculta todo lo marcado con data-promo y muestra
+            la versión normal (data-sin-promo). Así una página en caché nunca muestra una promo vencida. También actualiza "Quedan N días". */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var i=${Date.parse(PROMOCION.inicio)},f=${Date.parse(PROMOCION.fin)},n=Date.now(),h=document.documentElement;if(n<i||n>f){h.classList.add("promo-fin");return}var d=Math.max(0,Math.ceil((f-n)/864e5)),t=d<=1?"¡Último día!":"Quedan "+d+" días";document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("[data-quedan]").forEach(function(e){e.textContent=t})})})()` }} />
         {/* Modo de consentimiento de Google: todo denegado hasta que la persona acepte (components/AvisoCookies.tsx).
             Si ya aceptó antes, se reactiva aquí mismo, antes de que cargue Google Tag Manager. */}
         <script dangerouslySetInnerHTML={{ __html: "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{if(localStorage.getItem('nx-cookies')==='si')gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}catch(e){}" }} />

@@ -77,3 +77,6 @@ Confirmed differentiators (use only these as arguments):
 - The four testimonials (LML Agency, Creatrix, Franyer Cargo, Mara Capital) are real and authorized as written, even though two read alike.
 - Hero headline: "Desarrollamos tecnología que impulsa tu negocio." with "Desarrollo web en Lima · Perú" above it for local SEO.
 - The WhatsApp number stays off the visible page (links only), as before.
+- Project pages exist at `/proyectos/{slug}` (one per entry in `proyectos`). Technologies shown there were detected on 2026-12-21 from each live site's public code (headers and loaded files): LML Agency (both) and Creatrix · Control de ventas = Next.js on Vercel; Creatrix = Flutter on Firebase Hosting; Franyer Cargo = Next.js; Mara Capital = Bootstrap. Owner to confirm or correct in `lib/data.ts`.
+- Promo safety: promo elements carry `data-promo` (normal version `data-sin-promo`); an inline script in `app/layout.tsx` hides the promo in the browser once `PROMOCION.fin` passes, even if the cached page is older. The "Quedan N días" counter is also recalculated in the browser.
+- Nexo falls back to the scripted answers in `lib/bot.ts` when the AI endpoint fails. On 2026-12-21 the Anthropic API key was rejected ("invalid x-api-key") both locally and in production: the key must be renewed in `.env.local` and in Vercel.

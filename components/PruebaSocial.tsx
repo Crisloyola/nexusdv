@@ -1,16 +1,19 @@
 import Image from "next/image";
-import { testimonios, trayectoria, type Testimonio } from "@/lib/data";
+import { proyectos, testimonios, trayectoria, type Testimonio } from "@/lib/data";
 
 /**
  * Prueba social en bento: testimonio principal, cifras y logos de clientes reales.
  * Solo datos del sitio: testimonios y trayectoria de lib/data.ts y los 30 días de soporte de POLITICAS (lib/servicios.ts).
  * Sin calificaciones ni porcentajes inventados.
  */
+/** Slug de la ficha del proyecto de este cliente, si existe. */
+const ficha = (t: Testimonio) => proyectos.find((p) => p.nombre === t.negocio)?.slug;
+
 function Autor({ t }: { t: Testimonio }) {
   return (
     <footer className="bp__autor">
       {t.logo ? <Image src={t.logo} width={40} height={40} alt="" /> : <span className="bp__ini" aria-hidden="true">{t.negocio[0]}</span>}
-      <span><b>{t.negocio}</b>{t.proyecto && <small>Cliente · {t.proyecto}</small>}</span>
+      <span><b>{t.negocio}</b>{t.proyecto && <small>Cliente · {t.proyecto}</small>}{ficha(t) && <a className="bp__ficha" href={`/proyectos/${ficha(t)}`}>Ver el proyecto<span className="sr-only"> de {t.negocio}</span> →</a>}</span>
     </footer>
   );
 }

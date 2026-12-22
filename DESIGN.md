@@ -188,7 +188,7 @@ Page order: Hero → Clientes (logos) → Servicios (cards) → Proyectos (filte
 **Key characteristics**
 - Dark stage (#08090B) with graphite surfaces, white hairlines at 10% and 16%, grain overlay at 7% opacity (texture only, colors never change).
 - Lime (#C8F135) is the only accent hue; Ink (#0B0F14) on every lime fill. The Christmas promo red is a temporary exception confined to promo elements and disappears with the promo.
-- Proxima Nova only (Adobe Fonts kit), 600 for headings, sentence case, tight negative tracking.
+- Proxima Nova only (Adobe Fonts kit), 600 for headings, sentence case, tight negative tracking. While the kit loads (non-blocking, font-display swap) text uses `pn-respaldo`, a local Arial face resized to Proxima Nova's measured widths (bold 94 %, regular 98 %) so nothing shifts.
 - Proof is only what the owner confirmed: the six delivered projects, real client quotes, and `trayectoria` in `lib/data.ts` (3 years, 20+ projects).
 - Prices and plan contents come only from `lib/servicios.ts`; every component (cards, comparison table, Nexo, form options) reads from there.
 

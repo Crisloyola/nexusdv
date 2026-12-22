@@ -23,13 +23,12 @@ export function CompararPlanes() {
                   <th scope="row">{p.nombre}{p.destacado && <small>Recomendado</small>}</th>
                   <td>{p.texto}</td>
                   <td>{p.paginas}</td>
-                  <td>{conPromo ? ".com incluido 1 año (promo)" : p.dominio}</td>
+                  <td>{conPromo ? <><span data-promo="">.com incluido 1 año (promo)</span><span data-sin-promo="">{p.dominio}</span></> : p.dominio}</td>
                   <td>{p.hosting}</td>
                   <td>{p.plazo}</td>
                   <td className="cmp__pr">
-                    {conPromo
-                      ? <><s>{soles(p.precio)}</s> <b>{soles(PROMOCION.precio)}</b></>
-                      : <b>{p.esDesde ? "Desde " : ""}{soles(p.precio)}</b>}
+                    {conPromo && <span data-promo=""><s>{soles(p.precio)}</s> <b>{soles(PROMOCION.precio)}</b></span>}
+                    <b {...(conPromo ? { "data-sin-promo": "" } : {})}>{p.esDesde ? "Desde " : ""}{soles(p.precio)}</b>
                   </td>
                 </tr>
               );

@@ -14,31 +14,32 @@ export type PlanWeb = {
   /** Mensaje que se escribe solo en WhatsApp al tocar el botón del plan. */ mensaje: string;
   /** utm_campaign del botón. */ campana: string
 };
-export const PLANES_WEB: PlanWeb[] = [
+/** En `mensaje`, {precio} se reemplaza por el precio del plan: así el WhatsApp nunca queda con un monto viejo. */
+const PLANES_BASE: PlanWeb[] = [
   {
     id: "landing", nombre: "Landing Page", precio: 540, plazo: "5 a 7 días hábiles", campana: "landing_page",
-    mensaje: "Hola, NEXUS. Estoy interesado en contratar una Landing Page de S/ 540. Quisiera conocer qué incluye y cómo puedo empezar.",
+    mensaje: "Hola, NEXUS. Estoy interesado en contratar una Landing Page de {precio}. Quisiera conocer qué incluye y cómo puedo empezar.",
     texto: "Para emprendedores y profesionales.",
     paginas: "1 página", dominio: "Opcional, se cotiza", hosting: "Se cotiza aparte",
     incluye: ["Una página personalizada", "Diseño responsive", "WhatsApp y formulario"],
   },
   {
     id: "empresarial", nombre: "Web Empresarial", precio: 820, plazo: "unas 2 semanas", destacado: true, campana: "web_empresarial",
-    mensaje: "Hola, NEXUS. Necesito una Web Empresarial de S/ 820 para mi empresa. ¿Podrían enviarme más información?",
+    mensaje: "Hola, NEXUS. Necesito una Web Empresarial de {precio} para mi empresa. ¿Podrían enviarme más información?",
     texto: "Para empresas que quieren mostrar sus servicios y recibir clientes.",
     paginas: "Hasta 3 páginas", dominio: ".com incluido 1 año", hosting: "Se cotiza aparte",
     incluye: ["Hasta 3 páginas", "Diseño personalizado", "WhatsApp y formularios", "SEO básico", "Dominio .com por 1 año"],
   },
   {
     id: "corporativa", nombre: "Web Corporativa", precio: 1200, plazo: "unas 3 semanas", campana: "web_corporativa",
-    mensaje: "Hola, NEXUS. Me interesa la Web Corporativa de S/ 1,200. ¿Podrían enviarme más información?",
+    mensaje: "Hola, NEXUS. Me interesa la Web Corporativa de {precio}. ¿Podrían enviarme más información?",
     texto: "Para marcas que necesitan más páginas, animaciones y portafolio.",
     paginas: "Hasta 5 páginas", dominio: ".com incluido 1 año", hosting: "Se cotiza aparte",
     incluye: ["Hasta 5 páginas", "Diseño avanzado", "Animaciones", "Portafolio y galerías", "Formularios avanzados", "SEO básico", "Dominio .com por 1 año"],
   },
   {
     id: "tienda", nombre: "Tienda Virtual", precio: 1990, esDesde: true, plazo: "3 a 4 semanas", campana: "tienda_virtual",
-    mensaje: "Hola, NEXUS. Quiero crear una tienda virtual para mi negocio (desde S/ 1,990). Me gustaría conocer sus funcionalidades.",
+    mensaje: "Hola, NEXUS. Quiero crear una tienda virtual para mi negocio (desde {precio}). Me gustaría conocer sus funcionalidades.",
     texto: "Tu catálogo en línea para vender y recibir pedidos.",
     paginas: "Según tu catálogo", dominio: ".com incluido 1 año", hosting: "Incluido el primer año",
     incluye: ["Catálogo de productos", "Carrito de compras", "Gestión de productos", "Pedidos online", "Integración de pagos según alcance", "Dominio .com por 1 año"],
@@ -47,6 +48,8 @@ export const PLANES_WEB: PlanWeb[] = [
 
 /** Precio para mostrar: "S/ 1,000". */
 export const soles = (n: number) => `S/ ${n.toLocaleString("en-US")}`;
+
+export const PLANES_WEB: PlanWeb[] = PLANES_BASE.map((p) => ({ ...p, mensaje: p.mensaje.replace("{precio}", soles(p.precio)) }));
 
 /** Precio de un plan como se lee en una frase: "S/ 540" o "desde S/ 1,990". */
 export const precioPlan = (p: PlanWeb) => `${p.esDesde ? "desde " : ""}${soles(p.precio)}`;
@@ -111,20 +114,21 @@ export function promoParaNexo(ahora = new Date()): string {
 
 /** Correo corporativo (con tu dominio). Lo muestra Precios debajo de los planes y lo conoce Nexo. */
 export type PlanCorreo = { id: string; nombre: string; precio: number; detalle: string; destacado?: boolean; mensaje: string; campana: string };
-const PLANES_CORREO: PlanCorreo[] = [
+const CORREO_BASE: PlanCorreo[] = [
   {
     id: "correo1", nombre: "1 correo + dominio .com", precio: 250, detalle: "Ideal para empezar", campana: "correo_1",
-    mensaje: "Hola, NEXUS. Me interesa el plan de 1 correo corporativo + dominio .com por S/ 250. ¿Podrían darme más información?",
+    mensaje: "Hola, NEXUS. Me interesa el plan de 1 correo corporativo + dominio .com por {precio}. ¿Podrían darme más información?",
   },
   {
     id: "correo4", nombre: "4 correos + dominio .com", precio: 550, detalle: "Para tu equipo", destacado: true, campana: "correo_4",
-    mensaje: "Hola, NEXUS. Me interesa el plan de 4 correos corporativos + dominio .com por S/ 550. ¿Podrían darme más información?",
+    mensaje: "Hola, NEXUS. Me interesa el plan de 4 correos corporativos + dominio .com por {precio}. ¿Podrían darme más información?",
   },
   {
     id: "correo3web", nombre: "3 correos para tu web", precio: 350, detalle: "Si ya tienes tu web con nosotros", campana: "correo_3_web",
-    mensaje: "Hola, NEXUS. Ya tengo (o voy a contratar) mi web con ustedes y quiero agregar 3 correos corporativos por S/ 350.",
+    mensaje: "Hola, NEXUS. Ya tengo (o voy a contratar) mi web con ustedes y quiero agregar 3 correos corporativos por {precio}.",
   },
 ];
+const PLANES_CORREO: PlanCorreo[] = CORREO_BASE.map((c) => ({ ...c, mensaje: c.mensaje.replace("{precio}", soles(c.precio)) }));
 const correoPor = (id: string) => PLANES_CORREO.find((c) => c.id === id)!;
 export const CORREO = {
   titulo: "Correo corporativo",

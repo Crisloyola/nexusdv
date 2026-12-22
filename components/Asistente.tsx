@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CHIP_PROMO, CHIP_TEMA, MENU, RESPUESTAS, SALUDO, detectarTema, type Tema } from "@/lib/bot";
 import { waTexto } from "@/lib/data";
-import { PROMOCION, promoActiva, soles } from "@/lib/servicios";
+import { PROMOCION, soles } from "@/lib/servicios";
 import { Icon, NexoCara } from "./Icons";
 
 // Pon NEXT_PUBLIC_CHAT_IA=true en .env.local para que la IA responda (ruta app/api/chat).
@@ -101,9 +101,21 @@ export function Asistente() {
       if (whatsapp) setWaMsg(whatsapp);
     } catch {
       setEscribiendo(false);
-      agregar({ de: "bot", texto: ERROR_IA }); // debajo queda el botón "Hablar por WhatsApp"
-      historial.current.push({ role: "assistant", content: ERROR_IA });
-      setChips([]);
+      // Si la IA no responde (clave vencida, sin conexión, demora), contesta con las respuestas fijas de lib/bot.ts
+      // según el tema del último mensaje. Si el tema no se reconoce, se usa el aviso de error y el botón de WhatsApp.
+      const ultimo = [...historial.current].reverse().find((m) => m.role === "user")?.content ?? "";
+      const t = detectarTema(ultimo);
+      if (t !== "none") {
+        const r = RESPUESTAS[t];
+        agregar({ de: "bot", html: r.msg });
+        historial.current.push({ role: "assistant", content: r.msg.replace(/<[^>]+>/g, "") });
+        setChips(r.chips);
+        if (r.tema !== "información") setTema(r.tema);
+      } else {
+        agregar({ de: "bot", texto: ERROR_IA }); // debajo queda el botón "Hablar por WhatsApp"
+        historial.current.push({ role: "assistant", content: ERROR_IA });
+        setChips([...MENU]);
+      }
     } finally {
       clearTimeout(reloj);
     }
@@ -136,9 +148,9 @@ export function Asistente() {
       <div className={`nx-hola${hola && !abierto ? "" : " nx-hola--off"}`} role="status" aria-hidden={!hola || abierto}>
         <button className="nx-hola__txt" type="button" onClick={abrir} tabIndex={hola ? 0 : -1}>
           <b>¡Hola! 👋 Soy Nexo</b>
-          <span suppressHydrationWarning>{promoActiva()
-            ? `🎄 Pregúntame por la ${PROMOCION.nombre}: ${PROMOCION.producto} a ${soles(PROMOCION.precio)}, hasta el ${PROMOCION.finTexto}.`
-            : "¿Tienes alguna pregunta? Toca aquí y te ayudo con tu web, tienda virtual, app, sistema o asistente con IA."}</span>
+          {/* Las dos versiones van siempre en el HTML; el script de app/layout.tsx decide cuál se ve según la fecha. */}
+          <span data-promo="">{`🎄 Pregúntame por la ${PROMOCION.nombre}: ${PROMOCION.producto} a ${soles(PROMOCION.precio)}, hasta el ${PROMOCION.finTexto}.`}</span>
+          <span data-sin-promo="">¿Tienes alguna pregunta? Toca aquí y te ayudo con tu web, tienda virtual, app, sistema, integraciones o asistente con IA.</span>
         </button>
         <button className="nx-hola__x" type="button" onClick={() => setHola(false)} aria-label="Cerrar saludo" tabIndex={hola ? 0 : -1}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>

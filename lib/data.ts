@@ -71,8 +71,11 @@ export type Categoria = keyof typeof CATEGORIAS;
 
 export type Proyecto = {
   nombre: string;
+  /** Parte de la URL de su ficha: /proyectos/{slug}. */
+  slug: string;
   categoria: Categoria;
-  /** Tecnologías usadas. Opcional: se muestra solo si está escrito (no se inventa). */
+  /** Tecnologías usadas. Opcional: se muestra solo si está escrito (no se inventa).
+   *  Las actuales se detectaron del código público de cada sitio el 2026-12-21 (cabeceras y archivos que carga). */
   tecnologias?: string[];
   etiqueta: string;
   descripcion: string;
@@ -89,8 +92,10 @@ export type Proyecto = {
 export const proyectos: Proyecto[] = [
   {
     nombre: "LML Agency",
+    slug: "lml-agency",
     etiqueta: "Productora audiovisual · Página web",
     categoria: "web",
+    tecnologias: ["Next.js", "Vercel"],
     descripcion:
       "Productora audiovisual en Lima. Diseñamos su web para mostrar sus trabajos y recibir pedidos de cotización directo en su WhatsApp.",
     datos: [
@@ -111,8 +116,10 @@ export const proyectos: Proyecto[] = [
   },
   {
     nombre: "LML Agency · Alquiler",
+    slug: "lml-agency-alquiler",
     etiqueta: "Alquiler de equipos · Página web",
     categoria: "web",
+    tecnologias: ["Next.js", "Vercel"],
     descripcion:
       "Página de alquiler de equipos de audio y video en Lima. Muestra packs listos para usar y lleva cada consulta de disponibilidad directo a WhatsApp.",
     datos: [
@@ -133,8 +140,10 @@ export const proyectos: Proyecto[] = [
   },
   {
     nombre: "Creatrix",
+    slug: "creatrix",
     etiqueta: "Sistema a medida · Fidelización de clientes",
     categoria: "sistema",
+    tecnologias: ["Flutter", "Firebase Hosting"],
     descripcion:
       "Sistema de fidelización para negocios locales. Sus clientes acumulan puntos y cashback en cada compra, reciben promociones y usan su tarjeta de fidelidad en QR.",
     datos: [
@@ -155,8 +164,10 @@ export const proyectos: Proyecto[] = [
   },
   {
     nombre: "Creatrix · Control de ventas",
+    slug: "creatrix-control-de-ventas",
     etiqueta: "Sistema a medida · Control de ventas",
     categoria: "sistema",
+    tecnologias: ["Next.js", "Vercel"],
     descripcion:
       "Sistema de control de ventas para Creatrix Diseño & Publicidad. Su equipo entra con su cuenta y lleva el registro de sus ventas en un solo lugar.",
     datos: [
@@ -177,8 +188,10 @@ export const proyectos: Proyecto[] = [
   },
   {
     nombre: "Franyer Cargo",
+    slug: "franyer-cargo",
     etiqueta: "Agencia de carga y aduanas · Página web",
     categoria: "web",
+    tecnologias: ["Next.js"],
     descripcion:
       "Agencia de carga internacional y aduanas en el Callao. Diseñamos su web con sus servicios, rutas y tiempos de tránsito, y un cotizador que envía cada pedido directo a su WhatsApp.",
     datos: [
@@ -199,8 +212,10 @@ export const proyectos: Proyecto[] = [
   },
   {
     nombre: "Mara Capital",
+    slug: "mara-capital",
     etiqueta: "Préstamos en línea · Página web",
     categoria: "web",
+    tecnologias: ["Bootstrap", "HTML, CSS y JavaScript"],
     descripcion:
       "Financiera de préstamos rápidos. Diseñamos su web con un simulador de monto y forma de pago, sus requisitos y atención directa por WhatsApp.",
     datos: [
@@ -222,6 +237,9 @@ export const proyectos: Proyecto[] = [
 ];
 
 /** Trayectoria confirmada por el dueño (dic. 2026). La muestran el Hero, la prueba social y Nexo. */
+/** Busca un proyecto por su slug (fichas en app/proyectos/[slug]). */
+export const proyectoPorSlug = (slug: string) => proyectos.find((p) => p.slug === slug);
+
 export const trayectoria = { anios: 3, proyectos: 20 };
 
 // Información que usa el asistente con IA (app/api/chat/route.ts).

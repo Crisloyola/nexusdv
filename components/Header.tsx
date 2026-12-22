@@ -79,7 +79,7 @@ export function Header({ aviso }: { aviso?: ReactNode }) {
           <span ref={pildora} className="navpill" aria-hidden="true" />
           {NAV.map((n) => <a key={n.href} href={n.href}><Rueda t={n.label} /></a>)}
         </nav>
-        <a className="btn btn--lime top__cta" href={WA_CABECERA} target="_blank" rel="noopener" data-ubicacion="cabecera">
+        <a className="btn btn--lime top__cta" aria-label="Solicitar cotización por WhatsApp" href={WA_CABECERA} target="_blank" rel="noopener" data-ubicacion="cabecera">
           <Icon id="wa" /><span>Solicitar cotización</span>
         </a>
         <button className="burger" type="button" onClick={() => setAbierto((v) => !v)}

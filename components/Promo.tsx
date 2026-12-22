@@ -10,10 +10,10 @@ export type PromoVista = {
 /** Barra fina sobre el menú (va dentro de la cabecera fija). Lleva a la tarjeta de la promo en Precios. Solo en tablet y computadora. */
 export function PromoBarra({ p }: { p: PromoVista }) {
   return (
-    <a className="pbar" href="#promo">
+    <a className="pbar" href="#promo" data-promo="">
       <span className="pbar__tag">{p.nombre}</span>
       <span className="pbar__txt"><b>{p.producto} a {p.precio}</b><span> · antes {p.precioNormal} · hasta el {p.finTexto}</span></span>
-      <span className="pbar__dias">{p.quedan}</span>
+      <span className="pbar__dias" data-quedan="">{p.quedan}</span>
       <span className="pbar__ver">Ver promo<Icon id="right" /></span>
     </a>
   );
@@ -44,7 +44,7 @@ export function PromoMovil({ p }: { p: PromoVista }) {
   }, []);
 
   return (
-    <a className={`pmov${ver ? " pmov--on" : ""}`} href={p.whatsapp} target="_blank" rel="noopener"
+    <a className={`pmov${ver ? " pmov--on" : ""}`} data-promo="" data-ubicacion="promo_movil" href={p.whatsapp} target="_blank" rel="noopener"
       aria-hidden={!ver} tabIndex={ver ? 0 : -1}>
       <span className="pmov__t">
         <b>{p.corto} a {p.precio}</b>

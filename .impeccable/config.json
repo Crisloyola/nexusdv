@@ -18,6 +18,12 @@
         ],
         "createdAt": "2026-12-22T00:41:28.010Z",
         "reason": "Claude: HTML email body needs an email-safe system font stack; web fonts are unreliable in mail clients"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "pn-respaldo",
+        "createdAt": "2026-12-22T01:09:53.763Z",
+        "reason": "Claude: metric-matched Arial fallback for Proxima Nova (size-adjust) to avoid layout shift while Adobe Fonts loads; documented in DESIGN.md"
       }
     ]
   }

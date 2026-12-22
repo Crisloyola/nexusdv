@@ -42,14 +42,14 @@ export function Proyectos() {
             const [categoria, tipo] = p.etiqueta.split(" · ");
             return (
               <article className="cs__c" key={`${filtro}-${p.nombre}`}>
-                <a className="cs__img" href={p.url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+                <a className="cs__img" href={`/proyectos/${p.slug}`} tabIndex={-1} aria-hidden="true">
                   <Image src={p.imgDesktop.src} width={p.imgDesktop.w} height={p.imgDesktop.h} alt="" quality={75}
                     sizes="(max-width: 860px) 92vw, 580px" />
                   <span className="cs__ph"><Image src={p.imgMovil.src} width={p.imgMovil.w} height={p.imgMovil.h} alt="" quality={75} sizes="100px" /></span>
                 </a>
                 <div className="cs__body">
                   <p className="cs__cat">{categoria}{tipo && <span>{tipo}</span>}</p>
-                  <h3>{p.nombre}</h3>
+                  <h3><a href={`/proyectos/${p.slug}`}>{p.nombre}</a></h3>
                   <p className="cs__d">{p.descripcion}</p>
                   <dl className="cs__caso">
                     <div><dt>El reto</dt><dd>{p.caso.problema}</dd></div>
@@ -61,9 +61,14 @@ export function Proyectos() {
                   {p.tecnologias && p.tecnologias.length > 0 && (
                     <ul className="cs__tec" aria-label="Tecnologías">{p.tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
                   )}
-                  <a className="cs__a" href={p.url} target="_blank" rel="noopener" data-ubicacion={`proyecto_${p.dominio}`}>
-                    Ver proyecto<span className="sr-only">: {p.nombre} (se abre en otra pestaña)</span><Icon id="arr" />
-                  </a>
+                  <div className="cs__acc">
+                    <a className="cs__a cs__a--1" href={`/proyectos/${p.slug}`}>
+                      Ver ficha<span className="sr-only"> del proyecto {p.nombre}</span><Icon id="right" />
+                    </a>
+                    <a className="cs__a" href={p.url} target="_blank" rel="noopener" data-ubicacion={`proyecto_${p.dominio}`}>
+                      Ver proyecto<span className="sr-only">: {p.nombre} en línea (se abre en otra pestaña)</span><Icon id="arr" />
+                    </a>
+                  </div>
                 </div>
               </article>
             );

@@ -40,9 +40,9 @@ function Incluye({ p, extra }: { p: PlanWeb; extra?: string }) {
 function PlanPromo({ p }: { p: PlanWeb }) {
   const correo = CORREO.paraWeb;
   return (
-    <article id="promo" className="plan plan--promo rv" aria-labelledby={`plan-${p.id}`}>
-      <p className="plan__cinta">{PROMOCION.etiqueta} · {quedanPromo()}</p>
-      <h3 id={`plan-${p.id}`}>{p.nombre}</h3>
+    <article id="promo" className="plan plan--promo rv" aria-labelledby={`plan-${p.id}-promo`} data-promo="">
+      <p className="plan__cinta">{PROMOCION.etiqueta} · <span data-quedan="">{quedanPromo()}</span></p>
+      <h3 id={`plan-${p.id}-promo`}>{p.nombre}</h3>
       <div className="plan__price">
         <small className="plan__desde">Antes <s>{soles(PROMOCION.precioNormal)}</s></small>
         {soles(PROMOCION.precio)}
@@ -72,8 +72,12 @@ export function Precios() {
           <h2 id="precios-t" className="tit"><b>Precios claros desde el inicio.</b> <span>Sabes qué incluye antes de contratar.</span></h2>
         </div>
         <div className="plans">
-          {planes.map((p) => promo && p.id === PROMOCION.planId ? <PlanPromo key={p.id} p={p} /> : (
-            <article key={p.id} className={`plan rv${p.destacado ? " plan--hl" : ""}`} aria-labelledby={`plan-${p.id}`}>
+          {planes.map((p) => {
+            // Con promo se renderizan las dos tarjetas: la de la promo y la normal (oculta hasta que la promo vence; ver app/layout.tsx).
+            const conPromo = promo && p.id === PROMOCION.planId;
+            return [
+              conPromo ? <PlanPromo key={`${p.id}-promo`} p={p} /> : null,
+            <article key={p.id} className={`plan rv${p.destacado ? " plan--hl" : ""}`} aria-labelledby={`plan-${p.id}`} {...(conPromo ? { "data-sin-promo": "" } : {})}>
               {p.destacado && <span className="plan__sello">Recomendado</span>}
               <h3 id={`plan-${p.id}`}>{p.nombre}</h3>
               <p className="plan__for">{p.texto}</p>
@@ -85,8 +89,9 @@ export function Precios() {
               <p className="plan__inc">Qué incluye</p>
               <Incluye p={p} />
               <Ficha p={p} />
-            </article>
-          ))}
+            </article>,
+            ];
+          })}
         </div>
 
         <div className="plan-extra rv">
